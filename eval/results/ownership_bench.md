@@ -1,12 +1,13 @@
 # Ownership benchmark
 
-18 synthetic notes (English / Hinglish / Hindi), 26 labelled identifiers. Product code path. **Dangerous** = a third party's identifier attributed to the subject (would delete someone else's data).
+Whose identifier is it, the customer's or someone else's? 18 dev notes + 10 **held-out** notes (English / Hinglish / Hindi, synthetic), run through the product code path. **Dangerous** = a third party's identifier attributed to the customer (would delete someone else's data). *Unclear* = not expanded (safe, may miss a copy). The kinship veto (rules can only downgrade 'subject' to 'unclear') was designed after the dev-set error analysis; the held-out notes were written afterwards to check it.
 
-| Set-up | Correct | Dangerous | Subject's id missed | Unclear (not expanded) | Accuracy | Time | LLM calls |
+| Set-up | Split | Veto | Correct | Dangerous | Customer's id missed | Unclear | Accuracy |
 |---|---|---|---|---|---|---|---|
-| rules | 0/23 | **0** | 0 | 23 | 0.00 | 0.2s | 0 |
+| rules | dev | on | 0/23 | **0** | 0 | 23 | 0.00 |
+| rules | heldout | on | 0/11 | **0** | 0 | 11 | 0.00 |
 
-Notes used:
+Dev notes:
 
 1. Kavya ji ne call kiya, bola naya number {X} pe WhatsApp karo, purana wala band hai.
 2. Customer says her new mobile is {X}; old number {K} no longer works.
@@ -26,3 +27,16 @@ Notes used:
 16. मेरा नया नंबर {X} है और पति का नंबर {Y}।
 17. Please call me on {X}, or my colleague on {Y} during office hours.
 18. Mera purana number {K} band hai, ab {X} use karti hoon. Mummy ka number {Y} bhi rakh lo.
+
+Held-out notes:
+
+1. Bhaiya ka number {Y} hai, unse confirm karo.
+2. I changed my number last week, new one is {X}.
+3. Customer ki didi ka UPI {Yu} se payment aaya tha.
+4. अब मेरा व्हाट्सएप नंबर {X} है।
+5. For gifting, ship to my cousin at {Y}.
+6. Contact me at {Xe} from now on, the old email is closed.
+7. Driver ka number {Y}, gate pe call karna.
+8. Mera dusra number {X} hai, aur padosi ka {Y} agar main ghar pe na hoon.
+9. Please note my husband's email {Ye} for invoices.
+10. Use {Xu} for my refund.

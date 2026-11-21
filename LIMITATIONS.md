@@ -17,8 +17,14 @@
 ## Known technical limits
 * **Scale.** Connectors scan whole tables and collections in Python. That's fine for a startup demo (~1,000 rows), but production
   needs push-down search (SQL `WHERE` on normalised columns, vendor search APIs, which the vendor connector already uses).
-* **Local LLM speed on CPU.** Qwen 2.5 3B classifies the ChaiCart schema in several minutes (cached per company, not per
-  request), and each free-text ownership question takes up to a minute or two. The measured numbers are in `eval/results/`.
+* **Local LLM speed on CPU (measured, i7-12th gen, no GPU).** Qwen 2.5 3B needs ~7 min to classify the ChaiCart schema (and isn't
+  used for that by default, see below), 30–120 s per free-text ownership question, and **3–5 min to draft a plan**. A whole erasure
+  request in local mode takes ~3–10 min, versus ~2 s in rules-only mode. Fine for a 90-day legal deadline, slow for a live demo.
+* **A small local model is not good at everything.** On our ablation, Qwen 3B *lowered* field-classification F1 (0.844 → 0.822), so
+  local mode uses rules for fields and the LLM only for identifier ownership, where it measurably helps. Claude may do better on fields;
+  that wasn't measured (no API key during the event).
+* **The LLM sometimes returns invalid output.** During the completeness eval, Qwen's first plan draft for one customer failed schema validation;
+  the retry was valid. Every LLM output is schema-checked, and the plan validator has the final word.
 * **Masking costs some accuracy.** The LLM sees `<W:Xxxxx>` instead of names. The ablation measures this cost (masked vs raw set-ups on synthetic data).
 * **LLM nondeterminism.** Claude's current models don't accept `temperature`, so repeat runs can differ. Ollama runs with
   `temperature 0, seed 42`. The repeat-run eval reports how stable the results are.

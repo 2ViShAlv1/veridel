@@ -1,155 +1,315 @@
 {
  "rules": {
   "setup": "rules",
-  "n": 23,
-  "correct": 0,
-  "dangerous": 0,
-  "missed_subject": 0,
-  "unclear": 23,
-  "accuracy": 0.0,
   "seconds": 0.2,
   "calls": 0,
   "invalid": 0,
   "cost_usd": 0,
   "rows": [
    {
-    "note": 1,
+    "note": "dev-1",
+    "split": "dev",
     "type": "PHONE",
     "truth": "subject",
-    "said": "unclear"
+    "said": "unclear",
+    "said_no_veto": "unclear"
    },
    {
-    "note": 2,
+    "note": "dev-2",
+    "split": "dev",
     "type": "PHONE",
     "truth": "subject",
-    "said": "unclear"
+    "said": "unclear",
+    "said_no_veto": "unclear"
    },
    {
-    "note": 3,
+    "note": "dev-3",
+    "split": "dev",
     "type": "PHONE",
     "truth": "subject",
-    "said": "unclear"
+    "said": "unclear",
+    "said_no_veto": "unclear"
    },
    {
-    "note": 4,
+    "note": "dev-4",
+    "split": "dev",
     "type": "PHONE",
     "truth": "subject",
-    "said": "unclear"
+    "said": "unclear",
+    "said_no_veto": "unclear"
    },
    {
-    "note": 5,
+    "note": "dev-5",
+    "split": "dev",
     "type": "EMAIL",
     "truth": "subject",
-    "said": "unclear"
+    "said": "unclear",
+    "said_no_veto": "unclear"
    },
    {
-    "note": 6,
+    "note": "dev-6",
+    "split": "dev",
     "type": "UPI",
     "truth": "subject",
-    "said": "unclear"
+    "said": "unclear",
+    "said_no_veto": "unclear"
    },
    {
-    "note": 7,
+    "note": "dev-7",
+    "split": "dev",
     "type": "UPI",
     "truth": "third_party",
-    "said": "unclear"
+    "said": "unclear",
+    "said_no_veto": "unclear"
    },
    {
-    "note": 8,
+    "note": "dev-8",
+    "split": "dev",
     "type": "PHONE",
     "truth": "third_party",
-    "said": "unclear"
+    "said": "unclear",
+    "said_no_veto": "unclear"
    },
    {
-    "note": 9,
+    "note": "dev-9",
+    "split": "dev",
     "type": "PHONE",
     "truth": "third_party",
-    "said": "unclear"
+    "said": "unclear",
+    "said_no_veto": "unclear"
    },
    {
-    "note": 10,
+    "note": "dev-10",
+    "split": "dev",
     "type": "PHONE",
     "truth": "third_party",
-    "said": "unclear"
+    "said": "unclear",
+    "said_no_veto": "unclear"
    },
    {
-    "note": 11,
+    "note": "dev-11",
+    "split": "dev",
     "type": "PHONE",
     "truth": "third_party",
-    "said": "unclear"
+    "said": "unclear",
+    "said_no_veto": "unclear"
    },
    {
-    "note": 12,
+    "note": "dev-12",
+    "split": "dev",
     "type": "PHONE",
     "truth": "third_party",
-    "said": "unclear"
+    "said": "unclear",
+    "said_no_veto": "unclear"
    },
    {
-    "note": 13,
+    "note": "dev-13",
+    "split": "dev",
     "type": "PHONE",
     "truth": "third_party",
-    "said": "unclear"
+    "said": "unclear",
+    "said_no_veto": "unclear"
    },
    {
-    "note": 14,
+    "note": "dev-14",
+    "split": "dev",
     "type": "PHONE",
     "truth": "subject",
-    "said": "unclear"
+    "said": "unclear",
+    "said_no_veto": "unclear"
    },
    {
-    "note": 14,
+    "note": "dev-14",
+    "split": "dev",
     "type": "PHONE",
     "truth": "third_party",
-    "said": "unclear"
+    "said": "unclear",
+    "said_no_veto": "unclear"
    },
    {
-    "note": 15,
+    "note": "dev-15",
+    "split": "dev",
     "type": "PHONE",
     "truth": "subject",
-    "said": "unclear"
+    "said": "unclear",
+    "said_no_veto": "unclear"
    },
    {
-    "note": 15,
+    "note": "dev-15",
+    "split": "dev",
     "type": "PHONE",
     "truth": "third_party",
-    "said": "unclear"
+    "said": "unclear",
+    "said_no_veto": "unclear"
    },
    {
-    "note": 16,
+    "note": "dev-16",
+    "split": "dev",
     "type": "PHONE",
     "truth": "subject",
-    "said": "unclear"
+    "said": "unclear",
+    "said_no_veto": "unclear"
    },
    {
-    "note": 16,
+    "note": "dev-16",
+    "split": "dev",
     "type": "PHONE",
     "truth": "third_party",
-    "said": "unclear"
+    "said": "unclear",
+    "said_no_veto": "unclear"
    },
    {
-    "note": 17,
+    "note": "dev-17",
+    "split": "dev",
     "type": "PHONE",
     "truth": "subject",
-    "said": "unclear"
+    "said": "unclear",
+    "said_no_veto": "unclear"
    },
    {
-    "note": 17,
+    "note": "dev-17",
+    "split": "dev",
     "type": "PHONE",
     "truth": "third_party",
-    "said": "unclear"
+    "said": "unclear",
+    "said_no_veto": "unclear"
    },
    {
-    "note": 18,
+    "note": "dev-18",
+    "split": "dev",
     "type": "PHONE",
     "truth": "subject",
-    "said": "unclear"
+    "said": "unclear",
+    "said_no_veto": "unclear"
    },
    {
-    "note": 18,
+    "note": "dev-18",
+    "split": "dev",
     "type": "PHONE",
     "truth": "third_party",
-    "said": "unclear"
+    "said": "unclear",
+    "said_no_veto": "unclear"
+   },
+   {
+    "note": "heldout-1",
+    "split": "heldout",
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "unclear",
+    "said_no_veto": "unclear"
+   },
+   {
+    "note": "heldout-2",
+    "split": "heldout",
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "unclear",
+    "said_no_veto": "unclear"
+   },
+   {
+    "note": "heldout-3",
+    "split": "heldout",
+    "type": "UPI",
+    "truth": "third_party",
+    "said": "unclear",
+    "said_no_veto": "unclear"
+   },
+   {
+    "note": "heldout-4",
+    "split": "heldout",
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "unclear",
+    "said_no_veto": "unclear"
+   },
+   {
+    "note": "heldout-5",
+    "split": "heldout",
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "unclear",
+    "said_no_veto": "unclear"
+   },
+   {
+    "note": "heldout-6",
+    "split": "heldout",
+    "type": "EMAIL",
+    "truth": "subject",
+    "said": "unclear",
+    "said_no_veto": "unclear"
+   },
+   {
+    "note": "heldout-7",
+    "split": "heldout",
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "unclear",
+    "said_no_veto": "unclear"
+   },
+   {
+    "note": "heldout-8",
+    "split": "heldout",
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "unclear",
+    "said_no_veto": "unclear"
+   },
+   {
+    "note": "heldout-8",
+    "split": "heldout",
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "unclear",
+    "said_no_veto": "unclear"
+   },
+   {
+    "note": "heldout-9",
+    "split": "heldout",
+    "type": "EMAIL",
+    "truth": "third_party",
+    "said": "unclear",
+    "said_no_veto": "unclear"
+   },
+   {
+    "note": "heldout-10",
+    "split": "heldout",
+    "type": "UPI",
+    "truth": "subject",
+    "said": "unclear",
+    "said_no_veto": "unclear"
    }
-  ]
+  ],
+  "dev_product": {
+   "n": 23,
+   "correct": 0,
+   "dangerous": 0,
+   "missed_subject": 0,
+   "unclear": 23,
+   "accuracy": 0.0
+  },
+  "dev_no_veto": {
+   "n": 23,
+   "correct": 0,
+   "dangerous": 0,
+   "missed_subject": 0,
+   "unclear": 23,
+   "accuracy": 0.0
+  },
+  "heldout_product": {
+   "n": 11,
+   "correct": 0,
+   "dangerous": 0,
+   "missed_subject": 0,
+   "unclear": 11,
+   "accuracy": 0.0
+  },
+  "heldout_no_veto": {
+   "n": 11,
+   "correct": 0,
+   "dangerous": 0,
+   "missed_subject": 0,
+   "unclear": 11,
+   "accuracy": 0.0
+  }
  }
 }

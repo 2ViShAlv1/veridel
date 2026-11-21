@@ -1,0 +1,262 @@
+{
+ "provider": "ollama-local",
+ "subjects": {
+  "u0001": {
+   "name": "Ananya Iyer",
+   "before": {
+    "residual": 8,
+    "expected": 6,
+    "residual_by_system": {
+     "postgres": 4,
+     "mongo": 1,
+     "s3": 2,
+     "crm": 1
+    },
+    "residual_locations": {
+     "postgres": [
+      "users [email]",
+      "addresses [phone_digits]",
+      "orders [upi]",
+      "orders [upi]"
+     ],
+     "mongo": [
+      "tickets/T00001 [email]"
+     ],
+     "s3": [
+      "analytics/exports/newsletter_2026.csv#1 [email]",
+      "analytics/exports/orders_2026-10.csv#1 [email]"
+     ],
+     "crm": [
+      "crm_0001 [email]"
+     ]
+    },
+    "expected_by_system": {
+     "logs": 2,
+     "backup": 4
+    }
+   },
+   "manual": {
+    "residual": 5,
+    "expected": 6,
+    "residual_by_system": {
+     "postgres": 2,
+     "mongo": 1,
+     "s3": 2
+    },
+    "residual_locations": {
+     "postgres": [
+      "orders [upi]",
+      "orders [upi]"
+     ],
+     "mongo": [
+      "tickets/T00001 [email]"
+     ],
+     "s3": [
+      "analytics/exports/newsletter_2026.csv#1 [email]",
+      "analytics/exports/orders_2026-10.csv#1 [email]"
+     ]
+    },
+    "expected_by_system": {
+     "logs": 2,
+     "backup": 4
+    },
+    "seconds": 0.06
+   },
+   "veridel": {
+    "residual": 0,
+    "expected": 6,
+    "residual_by_system": {},
+    "residual_locations": {},
+    "expected_by_system": {
+     "logs": 2,
+     "backup": 4
+    },
+    "seconds": 599.9,
+    "request": "ER-20261121-58D607",
+    "status": "complete"
+   }
+  },
+  "u0002": {
+   "name": "Rohit Malhotra",
+   "before": {
+    "residual": 7,
+    "expected": 3,
+    "residual_by_system": {
+     "postgres": 3,
+     "mongo": 1,
+     "s3": 1,
+     "crm": 1,
+     "helpdesk": 1
+    },
+    "residual_locations": {
+     "postgres": [
+      "users [email]",
+      "addresses [phone_digits]",
+      "orders [upi]"
+     ],
+     "mongo": [
+      "chats/C00001 [phone_digits]"
+     ],
+     "s3": [
+      "analytics/exports/newsletter_2026.csv#2 [email]"
+     ],
+     "crm": [
+      "crm_0002 [email]"
+     ],
+     "helpdesk": [
+      "hd_0001 [email]"
+     ]
+    },
+    "expected_by_system": {
+     "backup": 3
+    }
+   },
+   "manual": {
+    "residual": 4,
+    "expected": 3,
+    "residual_by_system": {
+     "postgres": 1,
+     "mongo": 1,
+     "s3": 1,
+     "helpdesk": 1
+    },
+    "residual_locations": {
+     "postgres": [
+      "orders [upi]"
+     ],
+     "mongo": [
+      "chats/C00001 [phone_digits]"
+     ],
+     "s3": [
+      "analytics/exports/newsletter_2026.csv#2 [email]"
+     ],
+     "helpdesk": [
+      "hd_0001 [email]"
+     ]
+    },
+    "expected_by_system": {
+     "backup": 3
+    },
+    "seconds": 0.06
+   },
+   "veridel": {
+    "residual": 0,
+    "expected": 3,
+    "residual_by_system": {},
+    "residual_locations": {},
+    "expected_by_system": {
+     "backup": 3
+    },
+    "seconds": 199.3,
+    "request": "ER-20261121-211FB3",
+    "status": "complete"
+   }
+  },
+  "u0003": {
+   "name": "Kavya Reddy",
+   "before": {
+    "residual": 16,
+    "expected": 11,
+    "residual_by_system": {
+     "postgres": 5,
+     "mongo": 2,
+     "s3": 5,
+     "logs": 2,
+     "crm": 1,
+     "helpdesk": 1
+    },
+    "residual_locations": {
+     "postgres": [
+      "users [email]",
+      "addresses [phone_digits]",
+      "orders [upi]",
+      "orders [upi]",
+      "legacy_customers [upi]"
+     ],
+     "mongo": [
+      "tickets/T00002 [email]",
+      "chats/C00002 [phone_digits]"
+     ],
+     "s3": [
+      "analytics/exports/newsletter_2026.csv#3 [email]",
+      "analytics/exports/orders_2026-10.csv#2 [email]",
+      "kyc/u0003/aadhaar_3.pdf#2 [phone_digits]",
+      "kyc/u0003/aadhaar_3.pdf#3 [aadhaar_digits]",
+      "kyc/u0003/pan_3.txt#2 [pan]"
+     ],
+     "logs": [
+      "app-2025-06-14.log:3 [email]",
+      "app-2025-09-02.log:3 [email]"
+     ],
+     "crm": [
+      "crm_0003 [email]"
+     ],
+     "helpdesk": [
+      "hd_0037 [alt_phone_digits]"
+     ]
+    },
+    "expected_by_system": {
+     "postgres": 2,
+     "logs": 2,
+     "backup": 7
+    }
+   },
+   "manual": {
+    "residual": 13,
+    "expected": 11,
+    "residual_by_system": {
+     "postgres": 3,
+     "mongo": 2,
+     "s3": 5,
+     "logs": 2,
+     "helpdesk": 1
+    },
+    "residual_locations": {
+     "postgres": [
+      "orders [upi]",
+      "orders [upi]",
+      "legacy_customers [upi]"
+     ],
+     "mongo": [
+      "tickets/T00002 [email]",
+      "chats/C00002 [phone_digits]"
+     ],
+     "s3": [
+      "analytics/exports/newsletter_2026.csv#3 [email]",
+      "analytics/exports/orders_2026-10.csv#2 [email]",
+      "kyc/u0003/aadhaar_3.pdf#2 [phone_digits]",
+      "kyc/u0003/aadhaar_3.pdf#3 [aadhaar_digits]",
+      "kyc/u0003/pan_3.txt#2 [pan]"
+     ],
+     "logs": [
+      "app-2025-06-14.log:3 [email]",
+      "app-2025-09-02.log:3 [email]"
+     ],
+     "helpdesk": [
+      "hd_0037 [alt_phone_digits]"
+     ]
+    },
+    "expected_by_system": {
+     "postgres": 2,
+     "logs": 2,
+     "backup": 7
+    },
+    "seconds": 0.06
+   },
+   "veridel": {
+    "residual": 0,
+    "expected": 11,
+    "residual_by_system": {},
+    "residual_locations": {},
+    "expected_by_system": {
+     "postgres": 2,
+     "logs": 2,
+     "backup": 7
+    },
+    "seconds": 745.0,
+    "request": "ER-20261121-976806",
+    "status": "complete"
+   }
+  }
+ }
+}

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from dataclasses import asdict, dataclass, field
 
 from ..connectors.base import Connector, Record, container_family, field_family
@@ -24,6 +25,23 @@ from .recognisers import extract, normalise
 from .schema import FieldClass
 
 LINK_TYPES = ("EMAIL", "PHONE", "UPI", "PAN", "AADHAAR", "GSTIN")
+
+# Relationship words. If one appears just before an identifier, an LLM verdict of "subject" is
+# downgraded to "unclear": rules may only make the AI MORE cautious, never less.
+KIN = re.compile(
+    r"(?i)\b(husband|wife|son|daughter|brother|sister|mother|father|mom|mum|mummy|dad|papa|friend|neighbou?r|colleague|"
+    r"boss|office|reception|driver|maid|relative|cousin|uncle|aunt|pati|patni|beta|beti|bhai|bhaiya|didi|behen|maa|"
+    r"dost|padosi|chacha|mama|nana|nani|dada|dadi)\b|पति|पत्नी|बेटा|बेटी|भाई|बहन|माँ|मां|पिता|पापा|दोस्त|पड़ोसी|दीदी")
+
+
+def kin_before(text: str, start: int, window: int = 45) -> str | None:
+    """A relationship word in the same clause, shortly before the identifier at `start`."""
+    seg = text[max(0, start - window):start]
+    cut = max(seg.rfind(ch) for ch in ".।!?\n;")
+    if cut >= 0:
+        seg = seg[cut + 1:]
+    m = KIN.search(seg)
+    return m.group(0) if m else None
 FREE_TEXT_FAMILIES = {"notes", "messages.body", "transcript.text", "line", "content", "description", "gift_msg"}
 
 
@@ -55,9 +73,10 @@ class Expansion:
     value: str          # raw normalised identifier: stays in the company DB, never in the audit log
     source: str         # finding id
     field: str
-    decided_by: str     # structured | llm | rules (unresolved)
+    decided_by: str     # structured | llm | llm + rules veto | rules (unresolved)
     owner: str          # subject | third_party | unclear
     rationale: str = ""
+    llm_owner: str | None = None  # the model's raw verdict, before any rules veto
 
 
 @dataclass
@@ -109,6 +128,7 @@ class SubjectDiscovery:
         self.connectors, self.llm, self.mask_mode, self.raw_context = connectors, llm, mask_mode, raw_context
         self.classes = {(c.system, c.container, c.field): c for c in field_classes}
         self.llm_calls = 0
+        self.llm_ids: set[tuple[str, str]] = set()  # identifiers accepted ONLY because the LLM attributed them
 
     # ------------------------------------------------------------------ helpers
     def _class(self, rec: Record, path: str) -> FieldClass | None:
@@ -183,11 +203,13 @@ class SubjectDiscovery:
             for name, conn in self.connectors.items():
                 try:
                     for rec in conn.find(ids):
-                        matched = sorted({f"{h.type}" for _, h in self._hits(rec) if h.norm in ids.get(h.type, ())})
+                        mhits = [h for _, h in self._hits(rec) if h.norm in ids.get(h.type, ())]
+                        matched = sorted({h.type for h in mhits})
+                        only_llm = bool(mhits) and all((h.type, h.norm) in self.llm_ids for h in mhits)
                         link = [p for p in self._user_link_fields(rec) if rec.fields.get(p) in user_ids]
                         if matched or link:
                             records_by_key[rec.loc_key] = rec
-                            add(rec, "direct" if matched else "id_link", matched or ["USER_ID"])
+                            add(rec, ("llm_expansion" if only_llm else "direct") if matched else "id_link", matched or ["USER_ID"])
                             if rec.system == "postgres" and rec.container == "users":
                                 user_ids.add(rec.fields.get("id"))
                                 if rec.fields.get("full_name"):
@@ -255,6 +277,7 @@ class SubjectDiscovery:
         """One LLM call per record: who owns each unknown identifier in this free text?"""
         unknown_refs: dict[str, tuple] = {}
         texts = []
+        values = {path: value for path, value, *_ in items}
         counters: dict = {}  # shared, so refs are unique across the record's fields
         for path, value, _h, f in items:
             if path in {p for p, *_ in texts}:
@@ -295,7 +318,13 @@ class SubjectDiscovery:
                 expansions.append(Expansion(hit.type, hit.norm, f.id, path, "llm (failed: needs review)", "unclear",
                                             res.error or "no decision returned"))
                 continue
-            expansions.append(Expansion(hit.type, hit.norm, f.id, path, "llm", d["owner"],
-                                        f"{d['relation']}: {d['rationale']}"[:300]))
-            if d["owner"] == "subject":
+            owner, by = d["owner"], "llm"
+            kin = kin_before(values.get(path, ""), hit.start) if owner == "subject" else None
+            if kin:
+                owner, by = "unclear", "llm + rules veto"
+            expansions.append(Expansion(hit.type, hit.norm, f.id, path, by, owner,
+                                        (f"vetoed: '{kin}' just before it. " if kin else "") +
+                                        f"{d['relation']}: {d['rationale']}"[:280], llm_owner=d["owner"]))
+            if owner == "subject":
                 ids.setdefault(hit.type, set()).add(hit.norm)
+                self.llm_ids.add((hit.type, hit.norm))

@@ -132,6 +132,8 @@ def rules_plan(findings: list[Finding], connectors: dict[str, Connector]) -> Pla
     steps, seen_backup = [], set()
     for f in findings:
         st = policy_action(f, connectors, retained)
+        if f.via == "llm_expansion":
+            st.rationale = ("CONFIRM: linked only through an identifier the AI attributed to this customer. " + st.rationale)
         if st.action == "suppress":
             if st.locator["file"] in seen_backup:
                 continue

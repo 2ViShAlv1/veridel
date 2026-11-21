@@ -266,7 +266,11 @@ def make_plan(rid: str, inject_bad_step: bool = False) -> Plan:
     _save(r)
     start = len(CALLS)
     llm = LLM(r.llm_provider)
-    draft = llm_plan(findings, conns, llm) if llm.enabled else rules_plan(findings, conns)
+    # Evidence-driven: Qwen 3B drafts changed no actions vs the policy, ordered steps worse, failed validation
+    # 1 in 3 times and took 3-5 min on CPU. So in local mode the plan comes from the policy engine.
+    mode = settings().llm_plan
+    use_llm = llm.enabled and (mode == "on" or (mode == "auto" and r.llm_provider == "claude"))
+    draft = llm_plan(findings, conns, llm) if use_llm else rules_plan(findings, conns)
     if inject_bad_step:  # failure-injection test: the LLM "targets another customer's record"
         draft.steps.append(Step("F999", "postgres", "users", {"table": "users", "pk": {"id": 4}}, "delete",
                                 rationale="(injected) delete the other Kavya Reddy too"))

@@ -1,0 +1,2 @@
+qwen-masked   n=23 correct=15 dangerous=2 missed_subject=1 unclear=5 acc=0.652 1301.4s
+qwen-raw      n=23 correct=13 dangerous=3 missed_subject=5 unclear=2 acc=0.565 863.9s
