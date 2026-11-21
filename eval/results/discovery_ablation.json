@@ -1,0 +1,414 @@
+{
+ "rules": {
+  "provider": "rules-only",
+  "model": null,
+  "raw_inputs": false,
+  "field_level": {
+   "overall": {
+    "tp": 27,
+    "fp": 3,
+    "fn": 7,
+    "precision": 0.9,
+    "recall": 0.794,
+    "f1": 0.844
+   },
+   "per_type": {
+    "AADHAAR": {
+     "tp": 0,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.0,
+     "recall": 1.0,
+     "f1": 0.0
+    },
+    "ADDRESS": {
+     "tp": 3,
+     "fp": 1,
+     "fn": 2,
+     "precision": 0.75,
+     "recall": 0.6,
+     "f1": 0.667
+    },
+    "DOB": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "EMAIL": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "GSTIN": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "PAN": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "PERSON": {
+     "tp": 5,
+     "fp": 1,
+     "fn": 1,
+     "precision": 0.833,
+     "recall": 0.833,
+     "f1": 0.833
+    },
+    "PHONE": {
+     "tp": 6,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "PINCODE": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.75,
+     "f1": 0.857
+    },
+    "UPI": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.75,
+     "f1": 0.857
+    },
+    "USER_ID": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "errors": [
+    {
+     "field": "addresses.state",
+     "truth": [],
+     "predicted": [
+      "ADDRESS"
+     ],
+     "decided_by": "rules"
+    },
+    {
+     "field": "orders.awb_no",
+     "truth": [],
+     "predicted": [
+      "AADHAAR"
+     ],
+     "decided_by": "rules"
+    },
+    {
+     "field": "invoices.billing_address",
+     "truth": [
+      "ADDRESS",
+      "PINCODE"
+     ],
+     "predicted": [
+      "ADDRESS",
+      "PERSON",
+      "PINCODE"
+     ],
+     "decided_by": "rules"
+    },
+    {
+     "field": "legacy_customers.ref_no",
+     "truth": [
+      "PAN"
+     ],
+     "predicted": [],
+     "decided_by": "rules"
+    },
+    {
+     "field": "legacy_customers.meta",
+     "truth": [
+      "DOB",
+      "UPI"
+     ],
+     "predicted": [
+      "UPI"
+     ],
+     "decided_by": "rules"
+    },
+    {
+     "field": "legacy_customers.notes",
+     "truth": [
+      "ADDRESS",
+      "PERSON",
+      "PHONE",
+      "PINCODE"
+     ],
+     "predicted": [
+      "PERSON",
+      "PHONE",
+      "PINCODE"
+     ],
+     "decided_by": "rules"
+    },
+    {
+     "field": "tickets.messages.body",
+     "truth": [
+      "ADDRESS",
+      "PERSON",
+      "PHONE",
+      "PINCODE",
+      "UPI"
+     ],
+     "predicted": [
+      "PHONE"
+     ],
+     "decided_by": "rules"
+    }
+   ]
+  },
+  "subject_level": {
+   "overall": {
+    "tp": 97,
+    "fp": 2,
+    "fn": 1,
+    "precision": 0.98,
+    "recall": 0.99,
+    "f1": 0.985
+   },
+   "per_system": {
+    "backup": {
+     "tp": 10,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "crm": {
+     "tp": 7,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "helpdesk": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.75,
+     "f1": 0.857
+    },
+    "logs": {
+     "tp": 7,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "mongo": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    },
+    "postgres": {
+     "tp": 54,
+     "fp": 2,
+     "fn": 0,
+     "precision": 0.964,
+     "recall": 1.0,
+     "f1": 0.982
+    },
+    "s3": {
+     "tp": 11,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0
+    }
+   },
+   "per_subject": {
+    "u0001": {
+     "tp": 13,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "missed": [],
+     "extra": []
+    },
+    "u0002": {
+     "tp": 9,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "missed": [],
+     "extra": []
+    },
+    "u0003": {
+     "tp": 19,
+     "fp": 0,
+     "fn": 1,
+     "precision": 1.0,
+     "recall": 0.95,
+     "f1": 0.974,
+     "missed": [
+      "helpdesk:{\"id\": \"hd_0037\", \"vendor\": \"helpdesk\"}"
+     ],
+     "extra": []
+    },
+    "u0056": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "missed": [],
+     "extra": []
+    },
+    "u0030": {
+     "tp": 7,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "missed": [],
+     "extra": []
+    },
+    "u0077": {
+     "tp": 6,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "missed": [],
+     "extra": []
+    },
+    "u0018": {
+     "tp": 10,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "missed": [],
+     "extra": []
+    },
+    "u0020": {
+     "tp": 9,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.9,
+     "recall": 1.0,
+     "f1": 0.947,
+     "missed": [],
+     "extra": [
+      "postgres:{\"pk\": {\"id\": 30}, \"table\": \"orders\"}"
+     ]
+    },
+    "u0099": {
+     "tp": 9,
+     "fp": 1,
+     "fn": 0,
+     "precision": 0.9,
+     "recall": 1.0,
+     "f1": 0.947,
+     "missed": [],
+     "extra": [
+      "postgres:{\"pk\": {\"id\": 142}, \"table\": \"orders\"}"
+     ]
+    },
+    "u0023": {
+     "tp": 10,
+     "fp": 0,
+     "fn": 0,
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "missed": [],
+     "extra": []
+    }
+   },
+   "ownership": {
+    "correct": 0,
+    "wrong": 0,
+    "unresolved": 3,
+    "details": [
+     {
+      "subject": "u0003",
+      "type": "PHONE",
+      "decided_by": "rules (unresolved)",
+      "said": "unclear",
+      "truth": "subject"
+     },
+     {
+      "subject": "u0003",
+      "type": "PHONE",
+      "decided_by": "rules (unresolved)",
+      "said": "unclear",
+      "truth": "third_party"
+     },
+     {
+      "subject": "u0003",
+      "type": "AADHAAR",
+      "decided_by": "rules (unresolved)",
+      "said": "unclear",
+      "truth": "subject"
+     }
+    ]
+   },
+   "seconds": 17.9
+  },
+  "subjects": [
+   "u0001",
+   "u0002",
+   "u0003",
+   "u0056",
+   "u0030",
+   "u0077",
+   "u0018",
+   "u0020",
+   "u0099",
+   "u0023"
+  ],
+  "latency": {
+   "classify_s": 4.2,
+   "subject_discovery_s": 17.9
+  },
+  "llm": {
+   "calls": 0,
+   "invalid_responses": 0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "cost_usd": 0
+  }
+ }
+}

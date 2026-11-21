@@ -98,10 +98,23 @@ def recover_stale(minutes: int = 10) -> None:
         s.commit()
 
 
+def check_retention() -> None:
+    from . import retention
+    for rid in retention.process_expired():
+        enqueue("discover", rid)
+
+
 def loop(poll: float = 0.5) -> None:
     init_db()
     recover_stale()
+    last_ret = 0.0
     while True:
+        if time.time() - last_ret > 5:
+            last_ret = time.time()
+            try:
+                check_retention()
+            except Exception:  # noqa: BLE001 - never kill the worker loop
+                traceback.print_exc()
         if not work_once():
             time.sleep(poll)
 

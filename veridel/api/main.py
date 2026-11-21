@@ -150,6 +150,35 @@ def audit_page(request: Request):
     return templates.TemplateResponse(request, "audit.html", ctx(request, rows=rows, chain=audit.verify_chain()))
 
 
+@app.get("/retention", response_class=HTMLResponse)
+def retention_page(request: Request):
+    from ..models import Notice
+    with session() as s:
+        notices = s.execute(select(Notice).order_by(Notice.id.desc()).limit(50)).scalars().all()
+    return templates.TemplateResponse(request, "retention.html", ctx(request, notices=notices, now=now()))
+
+
+@app.post("/retention/scan")
+def retention_scan(accelerate: str = Form("60")):
+    from .. import retention
+    secs = int(accelerate) if accelerate.strip() else None
+    retention.scan(accelerate_seconds=secs)
+    return RedirectResponse("/retention", status_code=303)
+
+
+@app.post("/retention/login")
+def retention_login(email: str = Form(...)):
+    from .. import retention
+    retention.on_login(email)
+    return RedirectResponse("/retention", status_code=303)
+
+
+@app.post("/api/hooks/login")
+def api_login_hook(body: dict):
+    from .. import retention
+    return {"cancelled": retention.on_login(body["email"])}
+
+
 # ------------------------------------------------------------------ JSON API
 @app.post("/api/requests")
 def api_create(body: dict):

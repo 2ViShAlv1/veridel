@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Retention · Veridel{% endblock %}
+{% block body %}
+<div class="grid">
+  <div>
+    <div class="card">
+      <h2>Retention check</h2>
+      <p class="small">Accounts with <b>no login for 3 years</b> are treated as "purpose no longer served" (DPDP Act s.8(7)(a), s.8(8)).
+        Each gets a <b>48-hour notice</b> first. If they log in, erasure is cancelled.</p>
+      <div class="callout info small">The r.8(2) 48-hour notice is <b>mandatory</b> only for Third Schedule platforms (e-commerce ≥ 2 crore users, gaming ≥ 50 lakh, social media ≥ 2 crore).
+        ChaiCart is far smaller, so here it runs as <b>best practice</b>.</div>
+      <form method="post" action="/retention/scan">
+        <label for="acc">Notice window</label>
+        <select id="acc" name="accelerate">
+          <option value="60" selected>ACCELERATED: 60 seconds (demo)</option>
+          <option value="">Real: 48 hours</option>
+        </select>
+        <div style="margin-top:12px"><button class="btn">Run retention check</button></div>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Simulate a login</h2>
+      <p class="small muted">In production the app calls <span class="mono">POST /api/hooks/login</span> when a user signs in.</p>
+      <form method="post" action="/retention/login" class="row">
+        <input name="email" placeholder="meera.joshi@example.in">
+        <button class="btn secondary">User logs in</button>
+      </form>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Notices</h2>
+    {% if not notices %}<p class="muted">No notices yet. Run a retention check.</p>{% else %}
+    <table>
+      <tr><th>Subject</th><th>Sent</th><th>Window</th><th>Status</th><th>Request</th></tr>
+      {% for n in notices %}
+      <tr>
+        <td class="mono small">{{ n.subject_ref }}<div class="muted">user #{{ n.user_id }} · {{ n.mode.replace('_',' ') }}</div></td>
+        <td class="small">{{ n.sent_at.strftime('%H:%M:%S') }}</td>
+        <td class="small">{% if n.accelerated %}<span class="pill warn">ACCELERATED</span>{% else %}48 h{% endif %}
+          {% if n.status == 'open' %}<div>{{ [((n.window_ends_at - now).total_seconds())|int, 0]|max }}s left</div>{% endif %}</td>
+        <td><span class="pill {{ 'ok' if n.status == 'cancelled' else ('bad' if n.status == 'expired' else 'warn') }}">{{ n.status }}</span>
+          {% if n.cancel_reason %}<div class="small muted">{{ n.cancel_reason }}</div>{% endif %}</td>
+        <td>{% if n.request_id %}<a class="mono small" href="/requests/{{ n.request_id }}">{{ n.request_id }}</a>{% else %}—{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </table>{% endif %}
+  </div>
+</div>
+{% endblock %}

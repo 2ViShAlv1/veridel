@@ -72,6 +72,25 @@ services:
       crm: {condition: service_started}
       helpdesk: {condition: service_started}
 
+  veridel:
+    <<: *app
+    command: uvicorn veridel.api.main:app --host 0.0.0.0 --port 8000
+    environment:
+      VERIDEL_DB_DSN: postgresql+psycopg://veridel:veridel@postgres:5432/veridel
+      CHAICART_PG_DSN: postgresql://veridel:veridel@postgres:5432/chaicart
+      CHAICART_MONGO_URL: mongodb://mongo:27017
+      CHAICART_S3_URL: http://s3:8333
+      CRM_URL: http://crm:8000
+      HELPDESK_URL: http://helpdesk:8000
+      OLLAMA_URL: http://host.docker.internal:11434
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      VERIDEL_INLINE_WORKER: "1"
+    ports: ["8000:8000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      seed: {condition: service_completed_successfully}
+
 volumes:
   pgdata: {}
   mongodata: {}
