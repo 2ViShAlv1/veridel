@@ -1,5 +1,10 @@
 # Demo video script (target 3:40, hard limit 4:00)
 
+**Generated cut:** `scripts/make_demo_video.py` records this flow from the real running app (headless Chrome driven over
+the DevTools protocol: it types the email, reads the code from Mailpit and clicks the buttons), adds captions and a local
+Piper TTS voice-over, and time-lapses the CPU-bound LLM wait with a visible "sped up" label. A version recorded with your own
+voice over the same flow is a drop-in replacement.
+
 Record at 1280×800 or more, browser zoom 110%. Before recording: `docker compose up`, reseed
 (`docker compose run --rm seed`), open Mailpit in a second tab, and pre-warm the local model cache.
 Say "synthetic data" and "mock vendor" out loud where marked. The judges score honesty.

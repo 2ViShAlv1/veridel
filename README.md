@@ -139,4 +139,8 @@ Screenshots of every state, including failures: [docs/screenshots/](docs/screens
 **independent** checker that shares no code with the product) · `tests/` · `docs/LEGAL_BASIS.md` · `AI_DEV_LOG.md` ·
 `PRIOR_WORK.md` · `LIMITATIONS.md` · `TESTS.md`
 
+`Veridel Verified Data Deletion for Indian Startups.pdf` is the pitch deck written **before** the event (idea only, no code).
+Two of its legal claims were wrong and are corrected everywhere else in this repo (see `AI_DEV_LOG.md` #1): the 48-hour
+notice applies only to Rule 8 inactivity erasure, and failing to erase is capped at ₹50 crore, not ₹250 crore.
+
 Built during the Global AI Builder's Challenge, 21–28 Nov 2026. See the git history and `PRIOR_WORK.md`.

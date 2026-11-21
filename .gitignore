@@ -8,3 +8,4 @@ demo/data/
 *.dump
 !demo/backup/.gitkeep
 node_modules/
+veridel_demo*.mp4
