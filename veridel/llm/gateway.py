@@ -92,12 +92,17 @@ class LLM:
 
         if self._client is None:
             self._client = anthropic.Anthropic(max_retries=3)
-        resp = self._client.beta.messages.create(
-            model=self.model, max_tokens=max_tokens, system=system,
-            messages=[{"role": "user", "content": user}],
-            output_config={"effort": "low", "format": {"type": "json_schema", "schema": schema}},
-            betas=["server-side-fallback-2026-07-01"], fallbacks="default",
-        )
+        common = dict(model=self.model, max_tokens=max_tokens, system=system,
+                      messages=[{"role": "user", "content": user}],
+                      output_config={"effort": "low", "format": {"type": "json_schema", "schema": schema}})
+        try:
+            # Server-side refusal fallback (beta): a declined request is re-run on a fallback model.
+            resp = self._client.beta.messages.create(**common, betas=["server-side-fallback-2026-07-01"],
+                                                     fallbacks="default")
+        except anthropic.BadRequestError as e:
+            if "fallback" not in str(e).lower():
+                raise
+            resp = self._client.messages.create(**common)
         if resp.stop_reason == "refusal":
             raise RuntimeError("model declined (refusal)")
         text = next((b.text for b in resp.content if b.type == "text"), "")
