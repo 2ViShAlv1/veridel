@@ -1,0 +1,10 @@
+{
+ "entries": 36,
+ "tampered_row": 34,
+ "before_ok": true,
+ "detected": true,
+ "reported_row": 34,
+ "reason": "entry content was modified after it was written",
+ "exact_row": true,
+ "after_restore_ok": true
+}
