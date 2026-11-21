@@ -1,2 +1,1 @@
-CREATE DATABASE chaicart;
-CREATE DATABASE veridel;
+CREATE DATABASE chaicart;  -- 'veridel' DB is created by POSTGRES_USER

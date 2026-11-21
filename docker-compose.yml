@@ -1,6 +1,6 @@
 # Veridel demo: the fictional D2C company "ChaiCart" (all data SYNTHETIC) + Veridel.
 # Works with Docker Compose v2 (`docker compose up`) and podman + docker-compose.
-name: veridel
+version: "2.4"
 
 x-app: &app
   build: .
