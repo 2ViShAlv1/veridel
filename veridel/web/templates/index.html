@@ -40,7 +40,7 @@
       {% set cls = 'ok' if r.status in ('complete','verified') else ('bad' if r.status in ('rejected','incomplete','needs_manual_action','paused') else ('warn' if r.status == 'plan_ready' else '')) %}
       <tr>
         <td><a href="/requests/{{ r.id }}" class="mono">{{ r.id }}</a><div class="small muted">{{ 'Customer request' if r.trigger == 'A_request' else 'Retention (trigger B)' }} · {{ r.llm_provider }}</div></td>
-        <td class="small">{{ r.received_at.strftime('%d %b %H:%M') }}</td>
+        <td class="small">{{ r.received_at|ist('%d %b %H:%M') }}</td>
         <td><span class="pill {{ cls }}">{{ r.status.replace('_',' ') }}</span></td>
         <td>{{ (r.discovery or {}).get('findings', [])|length or '—' }}</td>
         <td class="small">{% if r.status in ('complete','rejected') %}<span class="muted">closed</span>{% else %}{{ (r.due_at - now).days }} days{% endif %}</td>

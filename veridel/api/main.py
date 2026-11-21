@@ -17,6 +17,8 @@ from ..models import AuditEntry, ErasureRequest, Job, Plan, PlanStep, Verificati
 
 WEB = Path(__file__).resolve().parent.parent / "web"
 templates = Jinja2Templates(directory=WEB / "templates")
+_IST = __import__("datetime").timezone(__import__("datetime").timedelta(hours=5, minutes=30))
+templates.env.filters["ist"] = lambda dt, fmt="%d %b %H:%M": dt.astimezone(_IST).strftime(fmt) + " IST" if dt else "—"
 RUNNING = {"discovering", "executing", "verifying"}
 
 

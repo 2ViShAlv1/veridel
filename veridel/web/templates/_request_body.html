@@ -11,7 +11,7 @@
       </div>
     </div>
     <div class="small muted" style="text-align:right">
-      Received {{ r.received_at.strftime('%d %b %Y, %H:%M') }}<br>
+      Received {{ r.received_at|ist('%d %b %Y, %H:%M') }}<br>
       {% if r.status not in ('complete','rejected') %}Response due in <b style="color:var(--ink)">{{ days_left }} days</b> (DPDP Rules r.14(3)){% else %}Closed{% endif %}<br>
       AI mode: <b style="color:var(--ink)">{{ r.llm_provider }}</b>
     </div>

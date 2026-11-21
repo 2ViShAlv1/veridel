@@ -35,7 +35,7 @@
       {% for n in notices %}
       <tr>
         <td class="mono small">{{ n.subject_ref }}<div class="muted">user #{{ n.user_id }} · {{ n.mode.replace('_',' ') }}</div></td>
-        <td class="small">{{ n.sent_at.strftime('%H:%M:%S') }}</td>
+        <td class="small">{{ n.sent_at|ist('%H:%M:%S') }}</td>
         <td class="small">{% if n.accelerated %}<span class="pill warn">ACCELERATED</span>{% else %}48 h{% endif %}
           {% if n.status == 'open' %}<div>{{ [((n.window_ends_at - now).total_seconds())|int, 0]|max }}s left</div>{% endif %}</td>
         <td><span class="pill {{ 'ok' if n.status == 'cancelled' else ('bad' if n.status == 'expired' else 'warn') }}">{{ n.status }}</span>
