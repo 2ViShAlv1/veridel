@@ -327,11 +327,13 @@ def build_world(seed: int = 42, n_users: int = 200) -> World:
     for p in w.people:
         if p.reseller and p.aadhaar:
             key = f"kyc/{p.key}/aadhaar_{p.id}.pdf"
-            w.s3_pdf[key] = (f"<h2>KYC: Aadhaar copy (SYNTHETIC)</h2><p>Name: {p.name}</p>"
+            w.s3_pdf[key] = (f"<h2>Reseller KYC form (SYNTHETIC)</h2><p>Name: {p.name}</p>"
+                             f"<p>Mobile: {S.fmt_phone(p.phone, 'spaced')}</p>"
                              f"<p>Aadhaar: {S.fmt_aadhaar(p.aadhaar)}</p><p>DOB: {p.dob or '1990-01-01'}</p>"
                              f"<p>Address: {p.line1}, {p.city} {p.pincode}</p>")
             w.plant(p.key, "s3", {"bucket": "kyc", "key": key.split("/", 1)[1]},
-                    [("PERSON", p.name), ("AADHAAR", p.aadhaar), ("ADDRESS", p.line1), ("PINCODE", p.pincode)])
+                    [("PERSON", p.name), ("PHONE", p.phone), ("AADHAAR", p.aadhaar), ("ADDRESS", p.line1),
+                     ("PINCODE", p.pincode)])
             key = f"kyc/{p.key}/pan_{p.id}.txt"
             w.s3[key] = f"PAN CARD (SYNTHETIC)\nName: {p.name.upper()}\nPAN: {p.pan}\n"
             w.plant(p.key, "s3", {"bucket": "kyc", "key": key.split("/", 1)[1]}, [("PERSON", p.name), ("PAN", p.pan)])

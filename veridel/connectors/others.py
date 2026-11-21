@@ -137,11 +137,10 @@ class S3Connector(Connector):
 
     def profile(self, sample: int = 40):
         # Group per-object containers by prefix so "kyc/u0001/..." and "kyc/u0002/..." profile together.
-        from .base import profile_records
+        from .base import container_family, profile_records
         recs = []
         for r in self.records():
-            r.container = re.sub(r"/u\d+/", "/*/", r.container)
-            r.container = re.sub(r"_\d+\.(pdf|txt)$", r"_*.\1", r.container)
+            r.container = container_family(self.system, r.container)
             recs.append(r)
         return profile_records(self.system, recs, sample)
 

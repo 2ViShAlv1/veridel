@@ -92,6 +92,17 @@ def field_family(path: str) -> str:
     return ".".join(p for p in path.split(".") if not p.isdigit())
 
 
+def container_family(system: str, container: str) -> str:
+    """Group per-object containers: 'kyc/u0001/aadhaar_1.pdf' -> 'kyc/*/aadhaar_*.pdf'; logs -> 'app-*.log'."""
+    import re
+    if system == "s3":
+        container = re.sub(r"/u\d+/", "/*/", container)
+        return re.sub(r"_\d+\.(pdf|txt)$", r"_*.\1", container)
+    if system == "logs":
+        return "app-*.log"
+    return container
+
+
 def profile_records(system: str, recs: Iterable[Record], sample: int = 40) -> list[FieldProfile]:
     """Generic profiler over records: per (container, field family) stats + first N non-null samples."""
     acc: dict[tuple[str, str], dict] = {}
