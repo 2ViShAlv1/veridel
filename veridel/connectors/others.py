@@ -322,7 +322,8 @@ class BackupConnector(Connector):
         for f in sorted(self.dir.glob("*.sql")):
             for i, line in enumerate(f.read_text(encoding="utf-8").splitlines(), start=1):
                 if line.startswith("INSERT"):
-                    yield Record(self.system, f.name, {"file": f.name, "line": i}, {"line": line})
+                    # One finding per backup FILE (it is suppressed as a whole), lines are just evidence.
+                    yield Record(self.system, f.name, {"file": f.name}, {"line": line}, {"line_no": i})
 
     def profile(self, sample: int = 40):
         return []  # a backup is a copy of the primary; profiling it again adds nothing

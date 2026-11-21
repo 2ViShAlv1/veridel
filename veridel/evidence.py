@@ -93,7 +93,7 @@ This document is produced by Veridel and is <b>not legal advice</b>.</div>
 <tr><td>Received</td><td>{e(r.received_at)}</td></tr>
 <tr><td>Response due (r.14(3), 90 days)</td><td>{e(r.due_at)}</td></tr>
 <tr><td>Identity verified</td><td>{e(r.identity_verified_at)} (one-time code to the registered email; simulated in demo)</td></tr>
-<tr><td>Closed</td><td>{e(r.closed_at)}</td></tr>
+<tr><td>Closed</td><td>{'on generation of this pack; raw identifiers purged' if complete else 'open'}</td></tr>
 <tr><td>AI provider</td><td>{e(r.llm_provider)}</td></tr>
 </table>
 <h2>2. Discovery</h2>
