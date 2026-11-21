@@ -87,7 +87,7 @@
     <tr>
       <td class="mono small">{{ s.ord }}</td><td>{{ s.system }}</td><td class="small">{{ s.container }}</td>
       <td><span class="pill {{ 'warn' if s.action in ('retain','suppress') else '' }}">{{ s.action }}</span>{% if s.fields %}<div class="small muted">{{ s.fields|join(', ') }}</div>{% endif %}</td>
-      <td class="small">{{ s.legal_basis[:140] if s.legal_basis else s.rationale[:140] }}{% if s.retain_until %}<div class="muted">until {{ s.retain_until }}</div>{% endif %}</td>
+      <td class="small">{{ s.legal_basis if s.legal_basis else s.rationale }}{% if s.retain_until %}<div class="muted">until {{ s.retain_until }}</div>{% endif %}</td>
       <td><span class="pill {{ sc }}">{{ s.status.replace('_',' ') }}</span>{% if s.attempts > 1 %}<div class="small muted">{{ s.attempts }} attempts</div>{% endif %}
         {% if s.last_error and s.status != 'done' %}<div class="small" style="color:var(--bad)">{{ s.last_error[:60] }}</div>{% endif %}</td>
     </tr>
@@ -128,7 +128,7 @@
       <td class="small">{{ e.source }} · {{ e.field }}</td>
       <td class="small">{{ e.decided_by }}</td>
       <td><span class="pill {{ 'ok' if e.owner == 'subject' else ('warn' if e.owner == 'third_party' else 'grey') }}">{{ e.owner.replace('_',' ') }}</span></td>
-      <td class="small muted">{{ e.rationale[:150] }}</td>
+      <td class="small muted"><span title="{{ e.rationale }}">{{ e.rationale|truncate(170, killwords=False, end='…') }}</span></td>
     </tr>
     {% endfor %}
   </table>
@@ -159,7 +159,7 @@
     <tr><td>{{ s }}</td>
       <td>{% if v.passed %}<span class="pill ok">PASS</span>{% else %}<span class="pill bad">FAIL</span>{% endif %}</td>
       <td>{{ v.residual|length }}{% for x in v.residual[:3] %}<div class="small mono muted">{{ x.container }} #{{ x.record_hash[:8] }}</div>{% endfor %}</td>
-      <td class="small">{% if v.expected_remaining %}{{ v.expected_remaining|length }} · {{ (v.expected_remaining|map(attribute='reason')|unique|list)[0][:90] }}{% else %}<span class="muted">—</span>{% endif %}</td></tr>
+      <td class="small">{% if v.expected_remaining %}{{ v.expected_remaining|length }} · {{ (v.expected_remaining|map(attribute='reason')|unique|list)[0]|truncate(110, killwords=False, end='…') }}{% else %}<span class="muted">—</span>{% endif %}</td></tr>
     {% endfor %}
   </table>
 </div>
