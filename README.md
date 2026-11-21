@@ -38,6 +38,10 @@ The emails, including the one-time code, appear in Mailpit at **http://localhost
 | Cost | Free for rules-only and local mode. Claude mode: see the measured cost per request in `eval/results/` |
 | Third-party services | Anthropic API (optional). Everything else is local: Postgres, MongoDB, SeaweedFS (S3 API), Mailpit, Ollama |
 
+**Before recording a demo:** `make reset` empties Veridel's state, re-seeds ChaiCart, and re-arms the flaky helpdesk (fails twice, then succeeds).
+If Ollama runs on the host and the app runs in Docker, Ollama must listen beyond localhost: `sudo systemctl edit ollama` →
+`Environment="OLLAMA_HOST=0.0.0.0"`. Without it, local mode safely degrades: ownership questions become "unclear" and aren't expanded.
+
 CLI without the UI:
 ```bash
 uv sync && uv run veridel init-db
@@ -82,21 +86,38 @@ flowchart LR
 | Job | Who does it | Why |
 |---|---|---|
 | Structured PII: Aadhaar (Verhoeff checksum), PAN, GSTIN (checksum), +91 mobile in 8 formats, UPI, IFSC, PIN, email | **Rules** (Presidio + custom recognisers) | Deterministic, auditable, and checksums cut false positives |
-| Ambiguous fields: `ref_no`, `contact`, `meta.d_o_b`, `awb_no` | **LLM** on profile stats + **masked** samples | Meaning comes from context. Rules flag random 12-digit courier numbers as Aadhaar |
-| **Who owns a number in a Hinglish note**: "naya number X pe WhatsApp karo… pati ka number Y" | **LLM** on **masked** text | Rules can't tell the subject's new number from her husband's. Getting it wrong deletes another person's data |
-| Deletion plan | Policy engine, plus an LLM draft with plain-English rationale | The **validator** has the final word: wrong person, missed system or retention-flagged → rejected |
+| **Who owns an identifier inside free text**: "naya number X pe WhatsApp karo… pati ka number Y" | **LLM** (local Qwen 2.5 3B or Claude) on **masked** text, plus a rules veto | Rules can't tell the customer's new number from her husband's. Getting it wrong deletes another person's data |
+| Ambiguous fields (`ref_no`, `contact`, `meta.d_o_b`, `awb_no`) | Rules in local mode. LLM only with Claude (`VERIDEL_LLM_FIELDS`) | **Measured**: Qwen 3B made field classification *worse* (F1 0.844 → 0.822), so local mode doesn't use it there |
+| Plan rationale | Policy engine. LLM draft only with Claude (`VERIDEL_LLM_PLAN`) | **Measured**: Qwen's drafts changed no actions, ordered steps worse, failed validation once, and took 3–5 min |
+| Safety net for all of it | **Rule validator + human approval** | Rejects wrong-person, missed-system and retention violations |
 
-**The project-specific AI decision:** the LLM **never sees raw values**, not even in local mode by default.
+**The project-specific AI decision: the LLM never sees raw values.** All it gets is
 `<W:Xxxxx> ji ne call kiya, bola naya number <PHONE_1 UNKNOWN shape=NN NNN NN NNN> pe WhatsApp karo…`
-is all the model gets, and it is enough to decide ownership. This is checked three ways:
-1. `tests/test_masking.py` masks all ~4,000 synthetic text values and searches for every seeded value;
-2. `tests/test_integration.py::test_llm_prompts_never_contain_raw_values` captures every prompt Veridel builds;
-3. at runtime the gateway's **privacy guard** blocks any remote call whose payload still contains a recognisable identifier.
+and that's enough to decide ownership. The guarantee is checked three ways: a test that masks all ~4,000 synthetic values,
+a test that captures every prompt Veridel builds, and a runtime **privacy guard** that blocks any remote payload still
+containing a recognisable identifier. Every LLM answer is JSON-schema validated, with one retry, then *needs human review*.
 
-Every LLM response is JSON-schema validated. Veridel retries once, then marks the item **needs human review** and falls back
-to rules. It never guesses silently.
+**Rules may only make the AI more cautious.** If a relationship word (pati, son, bhai, mummy, neighbour, office…) appears
+just before an identifier, a "subject" verdict becomes "unclear" (not expanded). Records linked *only* through an
+AI-attributed identifier are marked **CONFIRM** in the plan, for the human approver.
 
-Evaluation results (precision, recall and F1 per set-up, latency, cost, and what masking costs): **[eval/results/](eval/results/)**.
+## Results (synthetic data, measured on a CPU-only laptop)
+
+| Question | Result | Source |
+|---|---|---|
+| Does Veridel leave copies behind? | **0 residual** for all 3 test customers (independent checker). A typical manual script (delete the user row and the CRM contact) **missed 5, 4 and 13 copies** | [completeness](eval/results/completeness_ollama-local.md) |
+| Does AI help discovery? | Customer-level recall **0.990 → 1.000** (precision 1.000). The miss was a helpdesk ticket filed from the customer's *new* number, mentioned only in a Hinglish note | [ablation](eval/results/discovery_ablation.md) |
+| Can it tell whose number it is? | Rules: 0/23 decided (safe, never guesses). Qwen 3B masked: **16/23 correct, 0 dangerous** with the veto (1–2 dangerous without it across runs); held-out notes 7/11, **0 dangerous** | [ownership](eval/results/ownership_bench.md) |
+| Does masking cost accuracy? | Not here: masked was as good as or better than unmasked (ownership 16/23 vs 13/23; same customer-level recall) | ablation + ownership |
+| Is it stable? | 3 runs on freshly re-seeded data: identical findings, plan and expansions, all complete, 0 residual | [repeat](eval/results/repeat_ollama-local_u0003.json) |
+| Is the log tamper-evident? | Editing one row → `verify-chain` names exactly that row | [tamper](eval/results/tamper.json) |
+| Tests | **40/40 pass**, including every failure-table row | [TESTS.md](TESTS.md) |
+| Cost and speed | Rules-only ~2 s per request. Local Qwen ~2–3 min for the hard case on CPU, $0. Claude: **not measured** (no API key during the event) | LIMITATIONS.md |
+
+![Discovery ablation](eval/results/ablation.png)
+![Completeness vs manual script](eval/results/completeness.png)
+
+Screenshots of every state, including failures: [docs/screenshots/](docs/screenshots/).
 
 ## Failure handling
 

@@ -11,3 +11,8 @@ eval:
 charts:    ; uv run python -m eval.charts
 tests-md:  ; uv run python scripts/make_tests_md.py
 scan:      ; ./scripts/secret_scan.sh
+# Clean slate before recording the demo: empty Veridel state, fresh synthetic ChaiCart data.
+reset:
+	uv run veridel init-db --drop
+	uv run python -m demo.seed.generate
+	curl -s -X POST localhost:58102/admin/config -H 'content-type: application/json' -d '{"mode":"first_n:2"}'
