@@ -33,6 +33,7 @@ RESULTS = Path("eval/results")
 SETUPS = {
     "rules": ("rules-only", False), "qwen-masked": ("ollama-local", False), "qwen-raw": ("ollama-local", True),
     "claude-masked": ("claude", False), "claude-raw": ("claude", True),
+    "qwen-ownership-only": ("ollama-local", False),  # rules fields + Qwen ownership: the product's local default
 }
 
 
@@ -141,9 +142,10 @@ def main() -> None:
         llm = LLM(provider, allow_raw_egress=raw)
         start = len(CALLS)
         t0 = time.time()
-        classes = classify_fields(profiles, llm if llm.enabled else None, raw_samples=raw)
+        use_fields_llm = llm.enabled and name != "qwen-ownership-only"
+        classes = classify_fields(profiles, llm if use_fields_llm else None, raw_samples=raw)
         t_cls = time.time() - t0
-        if name == "qwen-masked":  # the product's own setting: reuse as the app's schema cache
+        if name == "qwen-ownership-only":  # the product's own local setting: reuse as the app's schema cache
             (Path(settings().data_dir) / "field_classes_ollama-local.json").write_text(
                 json.dumps([c.to_dict() for c in classes], ensure_ascii=False, indent=1))
         fl = field_level(classes, manifest["schema_truth"])

@@ -36,6 +36,7 @@ class Settings:
     smtp_host: str
     smtp_port: int
     test_mode: bool  # log every LLM prompt in full (used by the no-raw-value test and the eval)
+    llm_fields: str = "auto"  # LLM field classification: auto (Claude only) | on | off. See eval/results/discovery_ablation.md
     log_retention_days: int = 365  # DPDP Rules 8(3)
     backup_rotation_days: int = 30
     s3_buckets: tuple[str, ...] = field(default=("kyc", "analytics", "invoices"))
@@ -64,4 +65,5 @@ def settings() -> Settings:
         smtp_host=e("SMTP_HOST", "localhost"),
         smtp_port=int(e("SMTP_PORT", "51025")),
         test_mode=e("VERIDEL_TEST_MODE", "0") == "1",
+        llm_fields=e("VERIDEL_LLM_FIELDS", "auto"),
     )

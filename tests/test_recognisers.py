@@ -61,3 +61,11 @@ def test_norm_phone():
 def test_pincode_needs_context():
     assert ("PINCODE", "600012") in types("Anna Salai, Chennai 600012")
     assert not [h for h in extract("order 600012 shipped") if h.type == "PINCODE"]
+
+
+def test_audit_guard_ignores_hex_digests_but_catches_phones():
+    import re
+    blob = '{"receipt_hash": "3fa9876543210bcd9e8f7a6b5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b7c6d"}'
+    scan = re.sub(r"(?<![0-9a-zA-Z])[0-9a-f]{12,}(?![0-9a-zA-Z])", "<hash>", blob)
+    assert not extract(scan)
+    assert [h.type for h in extract('{"note": "call 9876543210"}')] == ["PHONE"]

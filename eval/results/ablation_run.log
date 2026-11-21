@@ -1,1 +1,3 @@
 rules          field F1=0.844 subject F1=0.995 R=0.990 P=1.000 ownership=0/3 classify=8s calls=0
+qwen-masked    field F1=0.822 subject F1=1.000 R=1.000 P=1.000 ownership=3/3 classify=439s calls=12
+qwen-raw       field F1=0.836 subject F1=1.000 R=1.000 P=1.000 ownership=2/3 classify=445s calls=12

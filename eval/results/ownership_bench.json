@@ -1,0 +1,155 @@
+{
+ "rules": {
+  "setup": "rules",
+  "n": 23,
+  "correct": 0,
+  "dangerous": 0,
+  "missed_subject": 0,
+  "unclear": 23,
+  "accuracy": 0.0,
+  "seconds": 0.2,
+  "calls": 0,
+  "invalid": 0,
+  "cost_usd": 0,
+  "rows": [
+   {
+    "note": 1,
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "unclear"
+   },
+   {
+    "note": 2,
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "unclear"
+   },
+   {
+    "note": 3,
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "unclear"
+   },
+   {
+    "note": 4,
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "unclear"
+   },
+   {
+    "note": 5,
+    "type": "EMAIL",
+    "truth": "subject",
+    "said": "unclear"
+   },
+   {
+    "note": 6,
+    "type": "UPI",
+    "truth": "subject",
+    "said": "unclear"
+   },
+   {
+    "note": 7,
+    "type": "UPI",
+    "truth": "third_party",
+    "said": "unclear"
+   },
+   {
+    "note": 8,
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "unclear"
+   },
+   {
+    "note": 9,
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "unclear"
+   },
+   {
+    "note": 10,
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "unclear"
+   },
+   {
+    "note": 11,
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "unclear"
+   },
+   {
+    "note": 12,
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "unclear"
+   },
+   {
+    "note": 13,
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "unclear"
+   },
+   {
+    "note": 14,
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "unclear"
+   },
+   {
+    "note": 14,
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "unclear"
+   },
+   {
+    "note": 15,
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "unclear"
+   },
+   {
+    "note": 15,
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "unclear"
+   },
+   {
+    "note": 16,
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "unclear"
+   },
+   {
+    "note": 16,
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "unclear"
+   },
+   {
+    "note": 17,
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "unclear"
+   },
+   {
+    "note": 17,
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "unclear"
+   },
+   {
+    "note": 18,
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "unclear"
+   },
+   {
+    "note": 18,
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "unclear"
+   }
+  ]
+ }
+}

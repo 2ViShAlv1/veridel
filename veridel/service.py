@@ -188,7 +188,11 @@ def field_classes(provider: str, refresh: bool = False) -> list[FieldClass]:
             profiles += c.profile()
         except ConnectorDown:
             continue
-    cls = classify_fields(profiles, LLM(provider))
+    # Evidence-driven choice: on our ablation Qwen 2.5 3B LOWERED field-level F1 (0.844 -> 0.822), so in
+    # local mode the LLM is used only where it measurably helps (identifier ownership). Override: VERIDEL_LLM_FIELDS=on.
+    mode = settings().llm_fields
+    use_llm = mode == "on" or (mode == "auto" and provider == "claude")
+    cls = classify_fields(profiles, LLM(provider) if use_llm else None)
     cache.write_text(json.dumps([c.to_dict() for c in cls], ensure_ascii=False, indent=1))
     return cls
 

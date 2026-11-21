@@ -16,7 +16,8 @@ R = Path("eval/results")
 SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e6e5e1"
 BLUE, ORANGE = "#2a78d6", "#eb6834"
 LABELS = {"rules": "Rules only", "qwen-masked": "Rules + local Qwen 3B\n(masked: product)",
-          "qwen-raw": "Rules + local Qwen 3B\n(unmasked, eval only)", "claude-masked": "Rules + Claude\n(masked: product)",
+          "qwen-raw": "Rules + local Qwen 3B\n(unmasked, eval only)",
+          "qwen-ownership-only": "Rules fields + Qwen ownership\n(masked: local default)", "claude-masked": "Rules + Claude\n(masked: product)",
           "claude-raw": "Rules + Claude\n(unmasked, eval only)"}
 
 

@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import json
+import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
@@ -44,7 +45,10 @@ def compute_hash(prev_hash: str, canonical: str) -> str:
 def append(event: str, payload: dict, request_id: str | None = None) -> AuditEntry:
     blob = json.dumps(payload, default=str, ensure_ascii=False)
     payload = json.loads(blob)  # JSON-native, so the hash re-computes identically after a DB round trip
-    leaked = sorted({h.type for h in extract(blob) if h.type not in ("PINCODE",)})
+    # Hex digests (record/receipt hashes) are allowed by design; a 64-char digest can contain a
+    # 10-digit run that looks like a phone number, so blank them before scanning.
+    scan = re.sub(r"(?<![0-9a-zA-Z])[0-9a-f]{12,}(?![0-9a-zA-Z])", "<hash>", blob)
+    leaked = sorted({h.type for h in extract(scan) if h.type not in ("PINCODE",)})
     if leaked:
         raise AuditPIIError(f"refusing to write raw identifiers to the audit log: {leaked}")
     with session() as s:
