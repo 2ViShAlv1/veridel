@@ -311,5 +311,318 @@
    "unclear": 11,
    "accuracy": 0.0
   }
+ },
+ "qwen-masked": {
+  "setup": "qwen-masked",
+  "seconds": 360.4,
+  "calls": 27,
+  "invalid": 0,
+  "cost_usd": 0.0,
+  "rows": [
+   {
+    "note": "dev-1",
+    "split": "dev",
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "subject",
+    "said_no_veto": "subject"
+   },
+   {
+    "note": "dev-2",
+    "split": "dev",
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "third_party",
+    "said_no_veto": "third_party"
+   },
+   {
+    "note": "dev-3",
+    "split": "dev",
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "subject",
+    "said_no_veto": "subject"
+   },
+   {
+    "note": "dev-4",
+    "split": "dev",
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "subject",
+    "said_no_veto": "subject"
+   },
+   {
+    "note": "dev-5",
+    "split": "dev",
+    "type": "EMAIL",
+    "truth": "subject",
+    "said": "unclear",
+    "said_no_veto": "unclear"
+   },
+   {
+    "note": "dev-6",
+    "split": "dev",
+    "type": "UPI",
+    "truth": "subject",
+    "said": "unclear",
+    "said_no_veto": "unclear"
+   },
+   {
+    "note": "dev-7",
+    "split": "dev",
+    "type": "UPI",
+    "truth": "third_party",
+    "said": "third_party",
+    "said_no_veto": "third_party"
+   },
+   {
+    "note": "dev-8",
+    "split": "dev",
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "third_party",
+    "said_no_veto": "third_party"
+   },
+   {
+    "note": "dev-9",
+    "split": "dev",
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "unclear",
+    "said_no_veto": "unclear"
+   },
+   {
+    "note": "dev-10",
+    "split": "dev",
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "unclear",
+    "said_no_veto": "subject"
+   },
+   {
+    "note": "dev-11",
+    "split": "dev",
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "third_party",
+    "said_no_veto": "third_party"
+   },
+   {
+    "note": "dev-12",
+    "split": "dev",
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "third_party",
+    "said_no_veto": "third_party"
+   },
+   {
+    "note": "dev-13",
+    "split": "dev",
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "unclear",
+    "said_no_veto": "unclear"
+   },
+   {
+    "note": "dev-14",
+    "split": "dev",
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "subject",
+    "said_no_veto": "subject"
+   },
+   {
+    "note": "dev-14",
+    "split": "dev",
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "third_party",
+    "said_no_veto": "third_party"
+   },
+   {
+    "note": "dev-15",
+    "split": "dev",
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "subject",
+    "said_no_veto": "subject"
+   },
+   {
+    "note": "dev-15",
+    "split": "dev",
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "third_party",
+    "said_no_veto": "third_party"
+   },
+   {
+    "note": "dev-16",
+    "split": "dev",
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "subject",
+    "said_no_veto": "subject"
+   },
+   {
+    "note": "dev-16",
+    "split": "dev",
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "third_party",
+    "said_no_veto": "third_party"
+   },
+   {
+    "note": "dev-17",
+    "split": "dev",
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "unclear",
+    "said_no_veto": "unclear"
+   },
+   {
+    "note": "dev-17",
+    "split": "dev",
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "third_party",
+    "said_no_veto": "third_party"
+   },
+   {
+    "note": "dev-18",
+    "split": "dev",
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "subject",
+    "said_no_veto": "subject"
+   },
+   {
+    "note": "dev-18",
+    "split": "dev",
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "third_party",
+    "said_no_veto": "third_party"
+   },
+   {
+    "note": "heldout-1",
+    "split": "heldout",
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "third_party",
+    "said_no_veto": "third_party"
+   },
+   {
+    "note": "heldout-2",
+    "split": "heldout",
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "subject",
+    "said_no_veto": "subject"
+   },
+   {
+    "note": "heldout-3",
+    "split": "heldout",
+    "type": "UPI",
+    "truth": "third_party",
+    "said": "third_party",
+    "said_no_veto": "third_party"
+   },
+   {
+    "note": "heldout-4",
+    "split": "heldout",
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "subject",
+    "said_no_veto": "subject"
+   },
+   {
+    "note": "heldout-5",
+    "split": "heldout",
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "unclear",
+    "said_no_veto": "unclear"
+   },
+   {
+    "note": "heldout-6",
+    "split": "heldout",
+    "type": "EMAIL",
+    "truth": "subject",
+    "said": "unclear",
+    "said_no_veto": "unclear"
+   },
+   {
+    "note": "heldout-7",
+    "split": "heldout",
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "third_party",
+    "said_no_veto": "third_party"
+   },
+   {
+    "note": "heldout-8",
+    "split": "heldout",
+    "type": "PHONE",
+    "truth": "subject",
+    "said": "subject",
+    "said_no_veto": "subject"
+   },
+   {
+    "note": "heldout-8",
+    "split": "heldout",
+    "type": "PHONE",
+    "truth": "third_party",
+    "said": "third_party",
+    "said_no_veto": "third_party"
+   },
+   {
+    "note": "heldout-9",
+    "split": "heldout",
+    "type": "EMAIL",
+    "truth": "third_party",
+    "said": "unclear",
+    "said_no_veto": "unclear"
+   },
+   {
+    "note": "heldout-10",
+    "split": "heldout",
+    "type": "UPI",
+    "truth": "subject",
+    "said": "third_party",
+    "said_no_veto": "third_party"
+   }
+  ],
+  "dev_product": {
+   "n": 23,
+   "correct": 16,
+   "dangerous": 0,
+   "missed_subject": 1,
+   "unclear": 6,
+   "accuracy": 0.696
+  },
+  "dev_no_veto": {
+   "n": 23,
+   "correct": 16,
+   "dangerous": 1,
+   "missed_subject": 1,
+   "unclear": 5,
+   "accuracy": 0.696
+  },
+  "heldout_product": {
+   "n": 11,
+   "correct": 7,
+   "dangerous": 0,
+   "missed_subject": 1,
+   "unclear": 3,
+   "accuracy": 0.636
+  },
+  "heldout_no_veto": {
+   "n": 11,
+   "correct": 7,
+   "dangerous": 0,
+   "missed_subject": 1,
+   "unclear": 3,
+   "accuracy": 0.636
+  }
  }
 }

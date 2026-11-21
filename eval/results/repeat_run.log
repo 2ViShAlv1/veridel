@@ -1,0 +1,12 @@
+run 1: complete findings=20 steps=20 residual=0 expansions=['AADHAAR:subject', 'GSTIN:subject', 'PAN:subject', 'PHONE:subject', 'PHONE:third_party', 'UPI:subject'] (146.7s)
+run 2: complete findings=20 steps=20 residual=0 expansions=['AADHAAR:subject', 'GSTIN:subject', 'PAN:subject', 'PHONE:subject', 'PHONE:third_party', 'UPI:subject'] (188.6s)
+run 3: complete findings=20 steps=20 residual=0 expansions=['AADHAAR:subject', 'GSTIN:subject', 'PAN:subject', 'PHONE:subject', 'PHONE:third_party', 'UPI:subject'] (192.0s)
+{
+ "provider": "ollama-local",
+ "subject": "u0003",
+ "identical_findings": true,
+ "identical_plan": true,
+ "identical_expansions": true,
+ "all_complete": true
+}
+ALLDONE

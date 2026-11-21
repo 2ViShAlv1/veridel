@@ -1,0 +1,64 @@
+{
+ "provider": "ollama-local",
+ "subject": "u0003",
+ "runs": [
+  {
+   "run": 1,
+   "request": "ER-20261121-8F6F33",
+   "status": "complete",
+   "findings": 20,
+   "plan_steps": 20,
+   "drafted_by": "rules",
+   "independent_residual": 0,
+   "expansions": [
+    "AADHAAR:subject",
+    "GSTIN:subject",
+    "PAN:subject",
+    "PHONE:subject",
+    "PHONE:third_party",
+    "UPI:subject"
+   ],
+   "seconds": 146.7
+  },
+  {
+   "run": 2,
+   "request": "ER-20261121-B08571",
+   "status": "complete",
+   "findings": 20,
+   "plan_steps": 20,
+   "drafted_by": "rules",
+   "independent_residual": 0,
+   "expansions": [
+    "AADHAAR:subject",
+    "GSTIN:subject",
+    "PAN:subject",
+    "PHONE:subject",
+    "PHONE:third_party",
+    "UPI:subject"
+   ],
+   "seconds": 188.6
+  },
+  {
+   "run": 3,
+   "request": "ER-20261121-CA6799",
+   "status": "complete",
+   "findings": 20,
+   "plan_steps": 20,
+   "drafted_by": "rules",
+   "independent_residual": 0,
+   "expansions": [
+    "AADHAAR:subject",
+    "GSTIN:subject",
+    "PAN:subject",
+    "PHONE:subject",
+    "PHONE:third_party",
+    "UPI:subject"
+   ],
+   "seconds": 192.0
+  }
+ ],
+ "identical_findings": true,
+ "identical_plan": true,
+ "identical_expansions": true,
+ "all_complete": true
+}

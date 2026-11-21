@@ -60,7 +60,7 @@
      "logs": 2,
      "backup": 4
     },
-    "seconds": 0.06
+    "seconds": 0.05
    },
    "veridel": {
     "residual": 0,
@@ -71,8 +71,8 @@
      "logs": 2,
      "backup": 4
     },
-    "seconds": 599.9,
-    "request": "ER-20261121-58D607",
+    "seconds": 4.1,
+    "request": "ER-20261121-86A06F",
     "status": "complete"
    }
   },
@@ -137,7 +137,7 @@
     "expected_by_system": {
      "backup": 3
     },
-    "seconds": 0.06
+    "seconds": 0.05
    },
    "veridel": {
     "residual": 0,
@@ -147,8 +147,8 @@
     "expected_by_system": {
      "backup": 3
     },
-    "seconds": 199.3,
-    "request": "ER-20261121-211FB3",
+    "seconds": 2.7,
+    "request": "ER-20261121-2D6B2A",
     "status": "complete"
    }
   },
@@ -174,8 +174,8 @@
       "legacy_customers [upi]"
      ],
      "mongo": [
-      "tickets/T00002 [email]",
-      "chats/C00002 [phone_digits]"
+      "chats/C00002 [phone_digits]",
+      "tickets/T00002 [email]"
      ],
      "s3": [
       "analytics/exports/newsletter_2026.csv#3 [email]",
@@ -218,8 +218,8 @@
       "legacy_customers [upi]"
      ],
      "mongo": [
-      "tickets/T00002 [email]",
-      "chats/C00002 [phone_digits]"
+      "chats/C00002 [phone_digits]",
+      "tickets/T00002 [email]"
      ],
      "s3": [
       "analytics/exports/newsletter_2026.csv#3 [email]",
@@ -241,7 +241,7 @@
      "logs": 2,
      "backup": 7
     },
-    "seconds": 0.06
+    "seconds": 0.05
    },
    "veridel": {
     "residual": 0,
@@ -253,8 +253,8 @@
      "logs": 2,
      "backup": 7
     },
-    "seconds": 745.0,
-    "request": "ER-20261121-976806",
+    "seconds": 113.0,
+    "request": "ER-20261121-A55F16",
     "status": "complete"
    }
   }

@@ -15,9 +15,9 @@ import matplotlib.pyplot as plt  # noqa: E402
 R = Path("eval/results")
 SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e6e5e1"
 BLUE, ORANGE = "#2a78d6", "#eb6834"
-LABELS = {"rules": "Rules only", "qwen-masked": "Rules + local Qwen 3B\n(masked: product)",
-          "qwen-raw": "Rules + local Qwen 3B\n(unmasked, eval only)",
-          "qwen-ownership-only": "Rules fields + Qwen ownership\n(masked: local default)", "claude-masked": "Rules + Claude\n(masked: product)",
+LABELS = {"rules": "Rules only", "qwen-masked": "Rules + Qwen 3B for everything\n(masked)",
+          "qwen-raw": "Rules + Qwen 3B for everything\n(UNMASKED, eval only)",
+          "qwen-ownership-only": "Rules fields + Qwen ownership only\n(masked) = SHIPPED local default", "claude-masked": "Rules + Claude\n(masked: product)",
           "claude-raw": "Rules + Claude\n(unmasked, eval only)"}
 
 
@@ -41,11 +41,15 @@ def ablation() -> None:
         _style(ax)
         vals = [fn(d[k]) for k in order]
         y = list(range(len(order)))[::-1]
-        ax.barh(y, vals, height=0.42, color=BLUE, edgecolor=SURFACE, linewidth=2)
-        lo = max(0.0, min(vals) - 0.15)
-        ax.set_xlim(lo, 1.0)
+        # Dots, not bars: the axis is truncated to show small differences, and bars must start at zero.
+        ax.scatter(vals, y, s=90, color=BLUE, edgecolor=SURFACE, linewidth=2, zorder=3)
+        lo = max(0.0, round(min(vals) - 0.06, 2))
+        ax.set_xlim(lo, 1.0 + (1.0 - lo) * 0.04)
+        ax.set_ylim(-0.6, len(order) - 0.4)
+        ax.set_xticks([t for t in ax.get_xticks() if lo <= t <= 1.0])
         for yi, v in zip(y, vals):
-            ax.text(v - 0.004, yi, f"{v:.3f}", va="center", ha="right", color="white", fontsize=10, fontweight="bold")
+            ax.text(v, yi + 0.26, f"{v:.3f}", va="center", ha="center", color=INK, fontsize=10, fontweight="bold")
+        ax.yaxis.grid(True, color=GRID, linewidth=0.8)
         ax.set_title(title, loc="left", color=INK, fontsize=11.5, fontweight="bold")
         ax.set_yticks(y, [LABELS[k] for k in order], color=INK)
         ax.text(0, -0.16, f"axis starts at {lo:.2f}", transform=ax.transAxes, color=INK2, fontsize=8.5)

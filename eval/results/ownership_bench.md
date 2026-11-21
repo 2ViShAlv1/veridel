@@ -6,6 +6,10 @@ Whose identifier is it, the customer's or someone else's? 18 dev notes + 10 **he
 |---|---|---|---|---|---|---|---|
 | rules | dev | on | 0/23 | **0** | 0 | 23 | 0.00 |
 | rules | heldout | on | 0/11 | **0** | 0 | 11 | 0.00 |
+| qwen-masked | dev | off | 16/23 | **1** | 1 | 5 | 0.70 |
+| qwen-masked | dev | on | 16/23 | **0** | 1 | 6 | 0.70 |
+| qwen-masked | heldout | off | 7/11 | **0** | 1 | 3 | 0.64 |
+| qwen-masked | heldout | on | 7/11 | **0** | 1 | 3 | 0.64 |
 
 Dev notes:
 
