@@ -1,0 +1,78 @@
+# Veridel demo: the fictional D2C company "ChaiCart" (all data SYNTHETIC) + Veridel.
+# Works with Docker Compose v2 (`docker compose up`) and podman + docker-compose.
+name: veridel
+
+x-app: &app
+  build: .
+  image: localhost/veridel:dev
+  env_file: [.env]
+  volumes:
+    - ./demo/data:/data
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+
+services:
+  postgres:
+    image: docker.io/library/postgres:16-alpine
+    environment:
+      POSTGRES_USER: veridel
+      POSTGRES_PASSWORD: veridel
+    ports: ["55432:5432"]
+    volumes:
+      - ./deploy/pg-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U veridel -d chaicart"]
+      interval: 3s
+      retries: 20
+
+  mongo:
+    image: docker.io/library/mongo:7.0
+    ports: ["57017:27017"]
+    volumes: [mongodata:/data/db]
+
+  s3:
+    # S3-compatible object storage (stands in for AWS S3 / MinIO).
+    image: docker.io/chrislusf/seaweedfs:3.80
+    command: "server -dir=/data -s3 -s3.port=8333 -master.volumeSizeLimitMB=64 -volume.max=8"
+    ports: ["58333:8333"]
+    volumes: [s3data:/data]
+
+  mailpit:
+    image: docker.io/axllent/mailpit:v1.21
+    ports: ["58025:8025", "51025:1025"]
+
+  crm:
+    <<: *app
+    command: uvicorn demo.vendors.app:app --host 0.0.0.0 --port 8000
+    environment: {VENDOR_NAME: crm, RESOURCE: contacts, STATE_FILE: /data/vendors/crm.json, FLAKY_MODE: "off"}
+    ports: ["58101:8000"]
+
+  helpdesk:
+    <<: *app
+    command: uvicorn demo.vendors.app:app --host 0.0.0.0 --port 8000
+    # Deliberately flaky: the first 2 delete attempts per record fail (500, then a timeout).
+    environment: {VENDOR_NAME: helpdesk, RESOURCE: tickets, STATE_FILE: /data/vendors/helpdesk.json, FLAKY_MODE: "first_n:2"}
+    ports: ["58102:8000"]
+
+  seed:
+    <<: *app
+    command: python -m demo.seed.generate
+    restart: "no"
+    environment:
+      CHAICART_PG_DSN: postgresql://veridel:veridel@postgres:5432/chaicart
+      CHAICART_MONGO_URL: mongodb://mongo:27017
+      CHAICART_S3_URL: http://s3:8333
+      CRM_URL: http://crm:8000
+      HELPDESK_URL: http://helpdesk:8000
+    depends_on:
+      postgres: {condition: service_healthy}
+      mongo: {condition: service_started}
+      s3: {condition: service_started}
+      crm: {condition: service_started}
+      helpdesk: {condition: service_started}
+
+volumes:
+  pgdata: {}
+  mongodata: {}
+  s3data: {}

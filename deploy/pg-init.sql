@@ -1,0 +1,2 @@
+CREATE DATABASE chaicart;
+CREATE DATABASE veridel;
