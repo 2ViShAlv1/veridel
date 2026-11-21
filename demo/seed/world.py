@@ -142,7 +142,11 @@ def build_world(seed: int = 42, n_users: int = 200) -> World:
         state = S.CITIES[city][0]
         p10 = kw.pop("phone", None) or S.mobile10(rng)
         created = NOW - timedelta(days=rng.randint(30, 2200))
-        last_login = kw.pop("last_login_at", None) or min(NOW, created + timedelta(days=rng.randint(0, 2000)))
+        given = kw.pop("last_login_at", None)
+        d = 0 if given else rng.randint(0, 2000)  # same RNG draw order as before, so planted data is unchanged
+        last_login = given or min(NOW, created + timedelta(days=d))
+        if last_login < NOW - timedelta(days=3 * 365) and i > 6:
+            last_login = NOW - timedelta(days=d % 900)  # only the deliberate demo accounts are inactive > 3 years
         p = Person(
             key=f"u{i:04d}", id=i, first=first, last=last,
             email=kw.pop("email", None) or S.email_for(rng, first, last), phone=p10,
@@ -190,6 +194,8 @@ def build_world(seed: int = 42, n_users: int = 200) -> World:
                   "decoy_same_name": "u0004", "spouse": "u0005", "inactive": "u0006"}
     for i in range(7, n_users + 1):
         w.people.append(new_person(i))
+    # A second inactive account for the trigger-B demo: its notice expires (Meera's gets cancelled by a login).
+    w.people[6].last_login_at = NOW - timedelta(days=3 * 365 + 50)
     by_key = {p.key: p for p in w.people}
 
     # ---------- Postgres: chaicart ----------

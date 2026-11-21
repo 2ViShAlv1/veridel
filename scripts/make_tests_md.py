@@ -12,27 +12,30 @@ R = Path("eval/results")
 
 CASES = [  # (test id, case, expected, evidence)
     ("test_integration::test_ordinary_case_complete_and_independently_clean", "R: ordinary case #1 (customer in Postgres + Mongo + CRM)",
-     "Request complete; independent checker finds 0 residual", "docs/screenshots/request_complete.png"),
+     "Request complete; independent checker finds 0 residual", "eval/results/completeness_ollama-local.md"),
     ("test_integration::test_retention_and_backup_handling", "R: ordinary case #2 + retention + backup",
-     "Invoices kept with CGST basis; backup suppressed; verify passes", "docs/screenshots/plan.png"),
+     "Invoices kept with CGST basis; backup suppressed; verify passes", "docs/screenshots/02_discovery_plan.png"),
     ("test_integration::test_rerun_is_idempotent", "R: repeat-run (idempotency)",
      "Re-executing finished steps three times: no failures, no extra deletions, verify passes", "eval/results/repeat_*.json"),
     ("test_integration::test_flaky_vendor_is_retried_with_backoff", "F: vendor 500 / timeout",
-     "3 attempts (500, timeout, ok); step_retry audit entries", "docs/screenshots/retry_log.png"),
+     "3 attempts (500, timeout, ok); step_retry audit entries", "docs/screenshots/05_complete.png (helpdesk: 3 attempts)"),
     ("test_integration::test_vendor_down_becomes_failed_manual_and_blocks_green_tick", "F: vendor permanently down",
-     "Step failed_manual; request needs_manual_action then incomplete; retry after recovery → verified", "docs/screenshots/failed_manual.png"),
+     "Step failed_manual; request needs_manual_action then incomplete; retry after recovery → verified", "docs/screenshots/07_vendor_down_incomplete.png"),
     ("test_integration::test_db_down_pauses_and_resumes", "F: DB connector down mid-execution",
-     "Request paused; evidence refused; resume completes", "docs/screenshots/paused.png"),
+     "Request paused; evidence refused; resume completes", "docs/screenshots/08_db_down_paused.png"),
     ("test_integration::test_discovery_with_system_down_is_paused", "F: system down during discovery",
      "Request paused, names the system", "—"),
+    ("test_integration::test_trigger_b_notice_cancel_on_login_and_expiry", "R: trigger B retention flow",
+     "Only the 2 inactive accounts get (accelerated) notices; login cancels one; the other expires into a trigger-B request",
+     "docs/screenshots/10_retention_notice.png, 11_retention_expired.png, 12_triggerB_request.png"),
     ("test_integration::test_invalid_llm_json_retries_once_then_needs_review", "F: invalid LLM JSON",
      "One retry; then needs_review; valid on retry → accepted", "—"),
     ("test_integration::test_plan_targeting_another_person_is_rejected", "F: plan targets another person",
-     "Validator rejects (F999 not attributed); rules fallback passes", "docs/screenshots/validator_rejected.png"),
+     "Validator rejects (F999 not attributed); rules fallback passes", "docs/screenshots/03_validator_rejected.png"),
     ("test_integration::test_residual_after_delete_makes_request_incomplete", "F: residual PII after delete",
-     "Verify fails for mongo; request incomplete; residual listed", "docs/screenshots/incomplete.png"),
+     "Verify fails for mongo; request incomplete; residual listed", "test only"),
     ("test_integration::test_tampered_audit_row_is_detected_exactly", "F: audit log tampered",
-     "verify_chain reports the edited row number", "eval/results/tamper.json"),
+     "verify_chain reports the edited row number", "docs/screenshots/09_tamper_detected.png, eval/results/tamper.json"),
     ("test_integration::test_unknown_identity_is_rejected", "F: unknown identity",
      "Request rejected; identity verification refused", "—"),
     ("test_integration::test_audit_log_contains_no_raw_identifiers", "P: audit log has no raw PII",
@@ -50,9 +53,12 @@ CASES = [  # (test id, case, expected, evidence)
 
 def main() -> None:
     res = {}
+    raw_total = raw_passed = 0
     j = R / "junit.xml"
     if j.exists():
         for tc in ET.parse(j).getroot().iter("testcase"):
+            raw_total += 1
+            raw_passed += not any(child.tag in ("failure", "error", "skipped") for child in tc)
             name = tc.get("classname", "").split(".")[-1] + "::" + tc.get("name", "").split("[")[0]
             ok = not any(child.tag in ("failure", "error") for child in tc)
             skipped = any(child.tag == "skipped" for child in tc)
@@ -64,14 +70,16 @@ def main() -> None:
          "| Case | Expected | Actual | Evidence |", "|---|---|---|---|"]
     for tid, case, exp, ev in CASES:
         L.append(f"| {case} | {exp} | **{res.get(tid, 'not run')}** (`{tid}`) | {ev} |")
-    total = len(res)
-    passed = sum(1 for v in res.values() if v == "PASS")
+    total, passed = raw_total, raw_passed
     L += ["", f"**pytest: {passed}/{total} passed.**", ""]
 
     def load(name):
         p = R / name
         return json.loads(p.read_text()) if p.exists() else None
 
+    own = R / "ownership_bench.md"
+    if own.exists():
+        L += ["## Ownership benchmark", "", own.read_text().split("\n", 2)[2].split("\nDev notes:")[0], ""]
     abl = load("discovery_ablation.json")
     if abl:
         L += ["## Discovery ablation (key AI evidence)", "", Path(R / "discovery_ablation.md").read_text().split("\n## ")[0]

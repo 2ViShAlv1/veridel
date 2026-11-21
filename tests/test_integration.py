@@ -41,7 +41,7 @@ def manifest():
     return json.loads(Path("demo/data/manifest.json").read_text())
 
 
-_used: set[str] = {"u0001", "u0002", "u0003", "u0004", "u0005", "u0006"}
+_used: set[str] = {"u0001", "u0002", "u0003", "u0004", "u0005", "u0006", "u0007"}
 
 
 def subject(manifest, needs: set[str]) -> dict:
@@ -294,3 +294,25 @@ def test_llm_prompts_never_contain_raw_values(manifest, monkeypatch):
             if len(part) > 3 and re.search(rf"(?<![\w]){re.escape(part)}(?![\w])", blob):
                 leaks.append((p["key"], "name:" + part))
     assert not leaks, leaks[:10]
+
+
+def test_trigger_b_notice_cancel_on_login_and_expiry(manifest):
+    """Trigger B: inactive > 3 years -> notice; login cancels; an unanswered (accelerated) notice becomes a request."""
+    import time
+    from veridel import retention
+    from veridel.models import Notice
+    with session() as s:
+        s.query(Notice).delete()
+        s.commit()
+    created = retention.scan(accelerate_seconds=1)
+    users = sorted(n.user_id for n in created)
+    assert users == [6, 7]                      # only the two deliberately inactive accounts
+    assert all(n.accelerated for n in created)  # labelled as accelerated
+    assert retention.on_login("meera.joshi@example.in")
+    time.sleep(1.5)
+    retention.process_expired()  # (a running dashboard worker may already have processed it: same outcome)
+    with session() as s:
+        st = {n.user_id: (n.status, n.request_id) for n in s.query(Notice)}
+    assert st[6][0] == "cancelled" and st[7][0] == "expired" and st[7][1]
+    r = service.get_request(st[7][1])
+    assert r.trigger == "B_retention" and r.identity_verified_at is not None

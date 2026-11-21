@@ -62,49 +62,6 @@
 </div>
 {% endif %}
 
-{# ---------------- discovery ---------------- #}
-{% if findings %}
-<div class="card">
-  <h2>Discovery</h2>
-  <div class="stats">
-    <div><div class="big">{{ findings|length }}</div><div class="l">records found</div></div>
-    <div><div class="big">{{ per_system|length }}</div><div class="l">systems</div></div>
-    <div><div class="big">{{ d.get('expansions', [])|selectattr('owner','equalto','subject')|list|length }}</div><div class="l">extra identifiers linked</div></div>
-    <div><div class="big">{{ d.get('near_misses', [])|length }}</div><div class="l">same-name records <b>not</b> linked</div></div>
-  </div>
-  <div class="row small">{% for s, n in per_system.items() %}<span class="pill grey">{{ s }} · {{ n }}</span>{% endfor %}</div>
-
-  {% if d.get('expansions') %}
-  <h3>Identity expansion</h3>
-  <table>
-    <tr><th>Identifier</th><th>Found in</th><th>Decided by</th><th>Owner</th><th>Why</th></tr>
-    {% for e in d.expansions %}
-    <tr>
-      <td><span class="tag">{{ e.type }}</span> <span class="mono small muted">#{{ e.value_hash[:8] }}</span></td>
-      <td class="small">{{ e.source }} · {{ e.field }}</td>
-      <td class="small">{{ e.decided_by }}</td>
-      <td><span class="pill {{ 'ok' if e.owner == 'subject' else ('warn' if e.owner == 'third_party' else 'grey') }}">{{ e.owner.replace('_',' ') }}</span></td>
-      <td class="small muted">{{ e.rationale[:150] }}</td>
-    </tr>
-    {% endfor %}
-  </table>
-  {% endif %}
-
-  <h3>Records</h3>
-  <table>
-    <tr><th>#</th><th>System</th><th>Where</th><th>Linked by</th><th>Personal fields</th></tr>
-    {% for f in findings %}
-    <tr>
-      <td class="mono small">{{ f.id }}</td><td>{{ f.system }}</td>
-      <td class="small">{{ f.container }}{% if f.date %} <span class="muted">({{ f.date }})</span>{% endif %}</td>
-      <td class="small">{{ f.via }} · {{ f.matched_by|join(', ') }}</td>
-      <td>{% for k, v in f.pii_fields.items() %}<span class="tag">{{ k.split('.')[-1] if k|length > 22 else k }}: {{ v|join('/') }}</span>{% endfor %}</td>
-    </tr>
-    {% endfor %}
-  </table>
-</div>
-{% endif %}
-
 {# ---------------- plan ---------------- #}
 {% if rejected %}
 {% for p in rejected %}
@@ -146,6 +103,49 @@
   {% if r.status == 'needs_manual_action' or (r.status == 'incomplete' and steps|selectattr('status','equalto','failed_manual')|list) %}
   <form method="post" action="/requests/{{ r.id }}/retry-failed" style="margin-top:12px"><button class="btn secondary">Retry failed steps</button></form>
   {% endif %}
+</div>
+{% endif %}
+
+{# ---------------- discovery ---------------- #}
+{% if findings %}
+<div class="card">
+  <h2>Discovery</h2>
+  <div class="stats">
+    <div><div class="big">{{ findings|length }}</div><div class="l">records found</div></div>
+    <div><div class="big">{{ per_system|length }}</div><div class="l">systems</div></div>
+    <div><div class="big">{{ d.get('expansions', [])|selectattr('owner','equalto','subject')|list|length }}</div><div class="l">extra identifiers linked</div></div>
+    <div><div class="big">{{ d.get('near_misses', [])|length }}</div><div class="l">same-name records <b>not</b> linked</div></div>
+  </div>
+  <div class="row small">{% for s, n in per_system.items() %}<span class="pill grey">{{ s }} · {{ n }}</span>{% endfor %}</div>
+
+  {% if d.get('expansions') %}
+  <h3>Identity expansion</h3>
+  <table>
+    <tr><th>Identifier</th><th>Found in</th><th>Decided by</th><th>Owner</th><th>Why</th></tr>
+    {% for e in d.expansions %}
+    <tr>
+      <td><span class="tag">{{ e.type }}</span> <span class="mono small muted">#{{ e.value_hash[:8] }}</span></td>
+      <td class="small">{{ e.source }} · {{ e.field }}</td>
+      <td class="small">{{ e.decided_by }}</td>
+      <td><span class="pill {{ 'ok' if e.owner == 'subject' else ('warn' if e.owner == 'third_party' else 'grey') }}">{{ e.owner.replace('_',' ') }}</span></td>
+      <td class="small muted">{{ e.rationale[:150] }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  <h3>Records</h3>
+  <table>
+    <tr><th>#</th><th>System</th><th>Where</th><th>Linked by</th><th>Personal fields</th></tr>
+    {% for f in findings %}
+    <tr>
+      <td class="mono small">{{ f.id }}</td><td>{{ f.system }}</td>
+      <td class="small">{{ f.container }}{% if f.date %} <span class="muted">({{ f.date }})</span>{% endif %}</td>
+      <td class="small">{{ f.via }} · {{ f.matched_by|join(', ') }}</td>
+      <td>{% for k, v in f.pii_fields.items() %}<span class="tag">{{ k.split('.')[-1] if k|length > 22 else k }}: {{ v|join('/') }}</span>{% endfor %}</td>
+    </tr>
+    {% endfor %}
+  </table>
 </div>
 {% endif %}
 
