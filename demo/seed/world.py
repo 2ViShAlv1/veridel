@@ -232,11 +232,11 @@ def build_world(seed: int = 42, n_users: int = 200) -> World:
                            "total_inr": rng.choice([299, 349, 549, 648, 898, 1196]),
                            "upi_id": p.upi if pays_upi else None, "awb_no": S.awb(rng),
                            "shipping_address_id": my_addr, "meta": meta})
-            pii = [("UPI", p.upi)] if pays_upi else []
+            # Every order row is personal data: user_id links it to the person (purchase history).
+            pii = [("USER_ID", str(p.id))] + ([("UPI", p.upi)] if pays_upi else [])
             if gift:
                 pii.append(("PERSON", p.first))
-            if pii:
-                w.plant(p.key, "postgres", {"table": "orders", "pk": {"id": order_id}}, pii)
+            w.plant(p.key, "postgres", {"table": "orders", "pk": {"id": order_id}}, pii)
             inv_id += 1
             invoices.append({"id": inv_id, "order_id": order_id, "invoice_no": f"INV/2026/{inv_id:05d}",
                              "billing_name": p.name, "billing_address": f"{p.line1}, {p.city} {p.pincode}",

@@ -127,7 +127,10 @@ def classify_fields(profiles: list[FieldProfile], llm: LLM | None = None, mask_m
                           "distinct_ratio": round(p.distinct_ratio, 2), "avg_len": round(p.avg_len, 1),
                           "rule_engine_hits": c.ratios, "samples": samples})
         import json
-        user = (f"System: {system}\nContainer: {container}\nFields:\n" + json.dumps(lines, ensure_ascii=False, indent=1))
+        names = [c.field for c, _ in items]
+        user = (f"System: {system}\nContainer: {container}\nFields:\n" + json.dumps(lines, ensure_ascii=False, indent=1)
+                + f"\n\nReturn exactly {len(names)} entries, one per field, using these exact field names: "
+                + ", ".join(names))
         res = llm.json("classify_fields", LLM_SYSTEM, user, LLM_SCHEMA, max_tokens=3000)
         got = {f["field"]: f for f in (res.data or {}).get("fields", [])} if res.ok else {}
         for c, _ in items:

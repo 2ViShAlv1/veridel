@@ -143,6 +143,9 @@ def main() -> None:
         t0 = time.time()
         classes = classify_fields(profiles, llm if llm.enabled else None, raw_samples=raw)
         t_cls = time.time() - t0
+        if name == "qwen-masked":  # the product's own setting: reuse as the app's schema cache
+            (Path(settings().data_dir) / "field_classes_ollama-local.json").write_text(
+                json.dumps([c.to_dict() for c in classes], ensure_ascii=False, indent=1))
         fl = field_level(classes, manifest["schema_truth"])
         sl = subject_level(conns, classes, llm if llm.enabled else None, manifest, keys, raw)
         calls = CALLS[start:]
