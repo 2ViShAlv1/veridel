@@ -17,7 +17,7 @@ from email.message import EmailMessage
 from pathlib import Path
 
 from cryptography.fernet import Fernet
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from . import audit
 from .config import settings
@@ -268,7 +268,8 @@ def make_plan(rid: str, inject_bad_step: bool = False) -> Plan:
                                 rationale="(injected) delete the other Kavya Reddy too"))
     _flush_llm_log(rid, start)
     report = validate(draft, findings, conns)
-    version = len(r.plans) + 1 if r.plans else 1
+    with session() as s:
+        version = (s.execute(select(func.max(Plan.version)).where(Plan.request_id == rid)).scalar() or 0) + 1
     if report["ok"]:
         plan = _store_plan(rid, draft, report, "draft", version)
     else:

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Audit log · Veridel{% endblock %}
+{% block body %}
+<div class="verdict {{ 'ok' if chain.ok else 'bad' }}">
+  <div class="icon">{{ '✓' if chain.ok else '✗' }}</div>
+  <div style="flex:1">
+    {% if chain.ok %}<b>Chain intact.</b> {{ chain.entries }} entries; every hash re-computed from the start.
+    {% else %}<b>Tampering detected at entry #{{ chain.broken_at }}.</b> {{ chain.reason }}.{% endif %}
+    <div class="small mono">head {{ chain.head }}</div>
+  </div>
+  <a class="btn secondary" href="/audit">Re-verify</a>
+</div>
+<div class="card">
+  <h2>Audit log</h2>
+  <p class="small muted">Each entry stores the SHA-256 of the previous one. No raw personal data: identifiers are salted hashes.</p>
+  <table>
+    <tr><th>#</th><th>Time (UTC)</th><th>Request</th><th>Event</th><th>Hash</th><th>Prev</th></tr>
+    {% for e in rows %}
+    <tr {% if not chain.ok and e.seq == chain.broken_at %}style="background:var(--bad-bg)"{% endif %}>
+      <td class="mono">{{ e.seq }}</td><td class="small">{{ e.ts[:19].replace('T',' ') }}</td>
+      <td class="mono small">{{ e.request_id or '—' }}</td><td>{{ e.event }}</td>
+      <td class="mono small">{{ e.hash[:14] }}…</td><td class="mono small muted">{{ e.prev_hash[:14] }}…</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

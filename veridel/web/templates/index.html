@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Erasure requests · Veridel{% endblock %}
+{% block body %}
+<div class="grid">
+  <div>
+    <div class="card">
+      <h2>New erasure request</h2>
+      <p class="small muted" style="margin-top:-6px">A customer asked to have their data erased (DPDP Act s.12(3)). Enter what they gave you.</p>
+      <form method="post" action="/requests">
+        <label for="email">Email</label>
+        <input id="email" name="email" placeholder="kavya.reddy84@example.org" autocomplete="off">
+        <label for="phone">Mobile number</label>
+        <input id="phone" name="phone" placeholder="+91 98480 12345" autocomplete="off">
+        <label for="provider">AI mode</label>
+        <select id="provider" name="provider">
+          <option value="ollama-local" {% if default_provider == 'ollama-local' %}selected{% endif %}>Local LLM (Qwen 2.5 3B on this server) · zero egress</option>
+          <option value="claude" {% if not claude_available %}disabled{% endif %} {% if default_provider == 'claude' %}selected{% endif %}>Claude API · masked metadata only{% if not claude_available %} (no API key){% endif %}</option>
+          <option value="rules-only" {% if default_provider == 'rules-only' %}selected{% endif %}>Rules only · no AI</option>
+        </select>
+        <div style="margin-top:14px"><button class="btn" type="submit">Start request →</button></div>
+      </form>
+    </div>
+    <div class="card small muted">
+      <b style="color:var(--ink)">What happens next</b>
+      <ol style="padding-left:18px;margin:8px 0 0">
+        <li>We email a one-time code to the <i>registered</i> address</li>
+        <li>Discover every copy, in every system</li>
+        <li>You approve the deletion plan</li>
+        <li>Erase, retry failures, re-scan everything</li>
+        <li>Download the evidence PDF</li>
+      </ol>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Requests</h2>
+    {% if not reqs %}<p class="muted">No requests yet.</p>{% else %}
+    <table>
+      <tr><th>Request</th><th>Received</th><th>Status</th><th>Records</th><th>Response due</th></tr>
+      {% for r in reqs %}
+      {% set cls = 'ok' if r.status in ('complete','verified') else ('bad' if r.status in ('rejected','incomplete','needs_manual_action','paused') else ('warn' if r.status == 'plan_ready' else '')) %}
+      <tr>
+        <td><a href="/requests/{{ r.id }}" class="mono">{{ r.id }}</a><div class="small muted">{{ 'Customer request' if r.trigger == 'A_request' else 'Retention (trigger B)' }} · {{ r.llm_provider }}</div></td>
+        <td class="small">{{ r.received_at.strftime('%d %b %H:%M') }}</td>
+        <td><span class="pill {{ cls }}">{{ r.status.replace('_',' ') }}</span></td>
+        <td>{{ (r.discovery or {}).get('findings', [])|length or '—' }}</td>
+        <td class="small">{% if r.status in ('complete','rejected') %}<span class="muted">closed</span>{% else %}{{ (r.due_at - now).days }} days{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </table>{% endif %}
+  </div>
+</div>
+{% endblock %}

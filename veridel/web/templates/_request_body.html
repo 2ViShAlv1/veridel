@@ -1,0 +1,185 @@
+<div id="live" data-src="/requests/{{ r.id }}/partial" data-busy="{{ '1' if busy else '0' }}">
+{% set st = r.step_states or {} %}
+{% set labels = {'discover':'Discover','plan':'Plan','notify':'Notify','delete':'Delete','verify':'Verify','evidence':'Evidence pack'} %}
+<div class="card">
+  <div class="row" style="justify-content:space-between">
+    <div>
+      <div class="mono muted small">{{ r.id }} · {{ 'Customer erasure request (trigger A)' if r.trigger == 'A_request' else 'Retention erasure (trigger B)' }}</div>
+      <div class="big">
+        {% if r.status == 'complete' %}Erased and verified{% elif r.status == 'rejected' %}Request rejected{% elif r.status == 'plan_ready' %}Plan ready for your approval{% elif r.status == 'incomplete' %}Incomplete: action needed{% elif r.status == 'paused' %}Paused{% elif r.status == 'needs_manual_action' %}Needs manual action{% elif r.status == 'received' %}Confirm the customer's identity{% else %}{{ r.status.replace('_',' ')|capitalize }}{% endif %}
+        {% if busy %}<span class="spinner"></span>{% endif %}
+      </div>
+    </div>
+    <div class="small muted" style="text-align:right">
+      Received {{ r.received_at.strftime('%d %b %Y, %H:%M') }}<br>
+      {% if r.status not in ('complete','rejected') %}Response due in <b style="color:var(--ink)">{{ days_left }} days</b> (DPDP Rules r.14(3)){% else %}Closed{% endif %}<br>
+      AI mode: <b style="color:var(--ink)">{{ r.llm_provider }}</b>
+    </div>
+  </div>
+  <div class="stepper" style="margin-top:14px">
+    {% for key in ['discover','plan','notify','delete','verify','evidence'] %}
+    {% set s = st.get(key, {}) %}
+    <div class="step {{ s.get('state','pending') }}">
+      <div class="n">0{{ loop.index }} · {{ s.get('state','pending').replace('_',' ') }}</div>
+      <div class="t">{{ labels[key] }}</div>
+      <div class="d">{{ s.get('detail','') }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% if r.status_detail and r.status not in ('complete',) %}
+<div class="callout {{ 'bad' if r.status in ('rejected','incomplete','paused','needs_manual_action') else 'info' }}">{{ r.status_detail }}
+  {% if r.status == 'paused' %}<form method="post" action="/requests/{{ r.id }}/resume" style="display:inline;margin-left:10px"><button class="btn secondary">Resume</button></form>{% endif %}
+</div>
+{% endif %}
+{% if job_error and not busy %}<div class="callout bad small mono">{{ job_error[:400] }}</div>{% endif %}
+
+{# ---------------- identity ---------------- #}
+{% if r.status == 'received' %}
+<div class="card">
+  <h2>1 · Verify identity</h2>
+  <p>We emailed a one-time code to the <b>email registered on the ChaiCart account</b>, not to whatever address was typed into the request. That stops one person erasing someone else's data.</p>
+  <p class="small muted">Demo: the code lands in <a href="{{ mailpit_url }}" target="_blank" rel="noopener">Mailpit</a> (simulated email).</p>
+  <form method="post" action="/requests/{{ r.id }}/verify-identity" class="row">
+    <input name="otp" placeholder="6-digit code" style="max-width:180px" inputmode="numeric" autocomplete="one-time-code">
+    <button class="btn">Verify and start discovery</button>
+    <button class="btn ghost" name="demo" value="1">Skip (demo)</button>
+  </form>
+</div>
+{% endif %}
+
+{# ---------------- verdict ---------------- #}
+{% if r.status in ('complete','incomplete','verified') and ver %}
+<div class="verdict {{ 'ok' if r.status in ('complete','verified') else 'bad' }}">
+  <div class="icon">{{ '✓' if r.status in ('complete','verified') else '!' }}</div>
+  <div style="flex:1">
+    {% if r.status in ('complete','verified') %}<b>0 residual copies.</b> Every system was re-scanned after deletion.
+    {% else %}<b>Not verified.</b> Some data is still present, or some steps need manual action. No green tick until it's fixed.{% endif %}
+    <div class="small">{{ ver|length }} systems checked · retained records are listed with their legal basis</div>
+  </div>
+  {% if r.evidence_sha256 %}<a class="btn" href="/requests/{{ r.id }}/evidence.pdf">Download evidence PDF</a>{% endif %}
+</div>
+{% endif %}
+
+{# ---------------- discovery ---------------- #}
+{% if findings %}
+<div class="card">
+  <h2>Discovery</h2>
+  <div class="stats">
+    <div><div class="big">{{ findings|length }}</div><div class="l">records found</div></div>
+    <div><div class="big">{{ per_system|length }}</div><div class="l">systems</div></div>
+    <div><div class="big">{{ d.get('expansions', [])|selectattr('owner','equalto','subject')|list|length }}</div><div class="l">extra identifiers linked</div></div>
+    <div><div class="big">{{ d.get('near_misses', [])|length }}</div><div class="l">same-name records <b>not</b> linked</div></div>
+  </div>
+  <div class="row small">{% for s, n in per_system.items() %}<span class="pill grey">{{ s }} · {{ n }}</span>{% endfor %}</div>
+
+  {% if d.get('expansions') %}
+  <h3>Identity expansion</h3>
+  <table>
+    <tr><th>Identifier</th><th>Found in</th><th>Decided by</th><th>Owner</th><th>Why</th></tr>
+    {% for e in d.expansions %}
+    <tr>
+      <td><span class="tag">{{ e.type }}</span> <span class="mono small muted">#{{ e.value_hash[:8] }}</span></td>
+      <td class="small">{{ e.source }} · {{ e.field }}</td>
+      <td class="small">{{ e.decided_by }}</td>
+      <td><span class="pill {{ 'ok' if e.owner == 'subject' else ('warn' if e.owner == 'third_party' else 'grey') }}">{{ e.owner.replace('_',' ') }}</span></td>
+      <td class="small muted">{{ e.rationale[:150] }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  <h3>Records</h3>
+  <table>
+    <tr><th>#</th><th>System</th><th>Where</th><th>Linked by</th><th>Personal fields</th></tr>
+    {% for f in findings %}
+    <tr>
+      <td class="mono small">{{ f.id }}</td><td>{{ f.system }}</td>
+      <td class="small">{{ f.container }}{% if f.date %} <span class="muted">({{ f.date }})</span>{% endif %}</td>
+      <td class="small">{{ f.via }} · {{ f.matched_by|join(', ') }}</td>
+      <td>{% for k, v in f.pii_fields.items() %}<span class="tag">{{ k.split('.')[-1] if k|length > 22 else k }}: {{ v|join('/') }}</span>{% endfor %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+{# ---------------- plan ---------------- #}
+{% if rejected %}
+{% for p in rejected %}
+<div class="callout bad"><b>Plan v{{ p.version }} ({{ p.drafted_by }}) rejected by the safety validator</b>
+  <ul style="margin:6px 0 0;padding-left:18px">{% for e in p.validator_report.get('errors', [])[:6] %}<li class="small">{{ e }}</li>{% endfor %}</ul>
+</div>
+{% endfor %}
+{% endif %}
+
+{% if active %}
+<div class="card">
+  <div class="row" style="justify-content:space-between">
+    <h2 style="margin:0">Deletion plan v{{ active.version }}</h2>
+    <div class="small muted">drafted by <b>{{ active.drafted_by }}</b> · validator
+      {% if active.validator_report.get('ok') %}<span class="pill ok">passed</span>{% else %}<span class="pill bad">failed</span>{% endif %}
+      {% if active.status == 'approved' %} · approved by {{ active.approved_by }}{% endif %}</div>
+  </div>
+  {% if active.plan_json.get('summary') %}<p class="small muted">{{ active.plan_json.summary }}</p>{% endif %}
+  <table style="margin-top:8px">
+    <tr><th>#</th><th>System</th><th>Where</th><th>Action</th><th>Why / legal basis</th><th>Status</th></tr>
+    {% for s in steps %}
+    {% set sc = 'ok' if s.status in ('done','retained','suppressed') else ('bad' if s.status == 'failed_manual' else ('warn' if s.status == 'running' or s.attempts > 1 else 'grey')) %}
+    <tr>
+      <td class="mono small">{{ s.ord }}</td><td>{{ s.system }}</td><td class="small">{{ s.container }}</td>
+      <td><span class="pill {{ 'warn' if s.action in ('retain','suppress') else '' }}">{{ s.action }}</span>{% if s.fields %}<div class="small muted">{{ s.fields|join(', ') }}</div>{% endif %}</td>
+      <td class="small">{{ s.legal_basis[:140] if s.legal_basis else s.rationale[:140] }}{% if s.retain_until %}<div class="muted">until {{ s.retain_until }}</div>{% endif %}</td>
+      <td><span class="pill {{ sc }}">{{ s.status.replace('_',' ') }}</span>{% if s.attempts > 1 %}<div class="small muted">{{ s.attempts }} attempts</div>{% endif %}
+        {% if s.last_error and s.status != 'done' %}<div class="small" style="color:var(--bad)">{{ s.last_error[:60] }}</div>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% if active.status == 'draft' and r.status == 'plan_ready' %}
+  <div class="row" style="margin-top:14px">
+    <form method="post" action="/requests/{{ r.id }}/approve"><button class="btn">Approve and erase</button></form>
+    <form method="post" action="/requests/{{ r.id }}/approve"><button class="btn secondary" name="dry_run" value="1">Dry run</button></form>
+    <form method="post" action="/requests/{{ r.id }}/replan"><button class="btn ghost" name="inject_bad_step" value="1" title="Failure-injection demo">Test validator: inject a wrong-person step</button></form>
+  </div>
+  {% endif %}
+  {% if r.status == 'needs_manual_action' or (r.status == 'incomplete' and steps|selectattr('status','equalto','failed_manual')|list) %}
+  <form method="post" action="/requests/{{ r.id }}/retry-failed" style="margin-top:12px"><button class="btn secondary">Retry failed steps</button></form>
+  {% endif %}
+</div>
+{% endif %}
+
+{# ---------------- verification ---------------- #}
+{% if ver %}
+<div class="card">
+  <h2>Verification re-scan</h2>
+  <table>
+    <tr><th>System</th><th>Result</th><th>Residual</th><th>Kept on purpose</th></tr>
+    {% for s, v in ver.items() %}
+    <tr><td>{{ s }}</td>
+      <td>{% if v.passed %}<span class="pill ok">PASS</span>{% else %}<span class="pill bad">FAIL</span>{% endif %}</td>
+      <td>{{ v.residual|length }}{% for x in v.residual[:3] %}<div class="small mono muted">{{ x.container }} #{{ x.record_hash[:8] }}</div>{% endfor %}</td>
+      <td class="small">{% if v.expected_remaining %}{{ v.expected_remaining|length }} · {{ (v.expected_remaining|map(attribute='reason')|unique|list)[0][:90] }}{% else %}<span class="muted">—</span>{% endif %}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+
+{# ---------------- activity ---------------- #}
+{% if events %}
+<div class="card">
+  <h2>Activity (tamper-evident audit log)</h2>
+  <div class="log">
+    {% for e in events %}
+    <div class="{{ 'retry' if e.event == 'step_retry' else ('fail' if 'fail' in e.event or 'reject' in e.event or 'paused' in e.event else ('good' if e.event in ('verification_passed','evidence_generated','plan_approved') else '')) }}">
+      {{ e.ts[11:19] }}  #{{ e.seq }}  {{ e.event }}
+      {%- if e.event == 'step_retry' %}  {{ e.payload.system }} attempt {{ e.payload.attempt }}: {{ e.payload.error }} → backoff {{ e.payload.next_wait_s }}s{% endif %}
+      {%- if e.event.startswith('step_') and e.event != 'step_retry' %}  {{ e.payload.system }}/{{ e.payload.container }} {{ e.payload.action }}{% if e.payload.vendor_receipt_id %} receipt={{ e.payload.vendor_receipt_id }}{% endif %}{% endif %}
+      {%- if e.event == 'discovery_complete' %}  {{ e.payload.records }} records in {{ e.payload.systems|length }} systems{% endif %}
+      <span style="color:#6f7d93">  {{ e.hash[:12] }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+</div>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Veridel{% endblock %}</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="demo"><b>DEMO</b> · ChaiCart is fictional · all data is synthetic · vendors are mocks · identity check and emails are simulated (Mailpit) · timers in trigger B are accelerated</div>
+<header>
+  <div class="logo">Veri<span>del</span></div>
+  <nav>
+    <a href="/">Erasure requests</a>
+    <a href="/audit">Audit log</a>
+    <a href="{{ mailpit_url }}" target="_blank" rel="noopener">Mailbox (Mailpit) ↗</a>
+  </nav>
+  <div class="ws">Workspace: <b>ChaiCart</b> · self-hosted</div>
+</header>
+<main>
+{% block body %}{% endblock %}
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
