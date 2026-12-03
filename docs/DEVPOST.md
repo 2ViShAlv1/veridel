@@ -30,7 +30,7 @@ Details are in `PRIOR_WORK.md`.
 Built this week:
 * **ChaiCart**, a fictional D2C company in `docker compose`: Postgres (including a messy `legacy_customers` table with
   `ref_no`, `contact`, `meta` JSON and Hinglish/Hindi notes), MongoDB support tickets and chats, S3 KYC PDFs and CSV exports, app logs,
-  a mock CRM, a **deliberately flaky** mock helpdesk, and an immutable backup. **200 synthetic customers, 1,621 planted copies**, plus a
+  a mock CRM, a **deliberately flaky** mock helpdesk, and an immutable backup. **200 synthetic customers, 1,680 planted copies**, plus a
   ground-truth manifest.
 * **Veridel's six steps**: discover, plan (with a validator and human approval), notify, delete (idempotent, retries, resumable),
   verify (a full re-scan), and evidence (a hash-chained audit log and PDF). Two triggers: **A** is the user's request; **B** is retention or inactivity with a 48-hour
@@ -92,7 +92,7 @@ a review, and the outcomes are logged in `AI_DEV_LOG.md`. Examples:
 * **Kept, with corrections:** the legal research. The deck's "48-hour notice for every deletion" and "₹250 crore for not deleting" were both wrong and are corrected throughout.
 
 ## 4. Access, use and results  [V3, R1, R2]
-* Repo: {REPO_URL} · one command: `cp .env.example .env && docker compose up --build`, then open http://localhost:8000.
+* Repo: https://github.com/2ViShAlv1/veridel · one command: `cp .env.example .env && docker compose up --build`, then open http://localhost:8000.
 * Video: {VIDEO_URL}
 * Results: `eval/results/` (ablation, ownership benchmark, completeness vs manual script, 3 identical repeat runs, tamper test). **40/40 tests pass** (`TESTS.md`). Screenshots: `docs/screenshots/`.
 * **Practical to run [V3]:** self-hosted on the startup's own server: ~3 GB RAM, no GPU, no paid service needed (rules-only and
@@ -109,7 +109,7 @@ request → identity check → discover → plan (validator + approval) → eras
 | R2 ordinary #1: Ananya | 14 copies in Postgres, Mongo, S3, logs, CRM, backup | complete, 0 residual | complete, **0 residual**, 6 kept on purpose (invoices, recent logs, backup), 4.1 s |
 | R2 ordinary #2: Rohit | 10 copies, including the flaky helpdesk vendor | complete, 0 residual | complete, **0 residual**, 3 kept on purpose, 2.7 s |
 | R2 repeat | Kavya 3×, each on freshly re-seeded data | same result each time | identical findings, plan and expansions; all complete; **0 residual** ×3 |
-| R2 demanding: Kavya | 27 copies in 7 systems; legacy table `098480 12345`; Hinglish note with her new number and her husband's; KYC PDF; a same-name decoy customer | complete, 0 residual, decoy untouched, husband's number not followed | complete, **0 residual**, 11 kept on purpose, decoy untouched, husband = third party (113 s on CPU with local LLM) |
+| R2 demanding: Kavya | 27 copies in 7 systems (the dashboard shows 20 *records*: it groups backup findings per file, while the independent checker counts every row, document, object and log line); legacy table `098480 12345`; Hinglish note with her new number and her husband's; KYC PDF; a same-name decoy customer | complete, 0 residual, decoy untouched, husband's number not followed | complete, **0 residual**, 11 kept on purpose, decoy untouched, husband = third party (113 s on CPU with local LLM) |
 
 **Design [D1–D4]** (screenshots 02 and 05):
 * **[D1]** One filled primary button per state (*Start request* → *Verify and start discovery* → *Approve and erase* → *Download evidence PDF*); the page title says the state in words ("Plan ready for your approval", "Erased and verified"); the verdict banner sits above all detail.
@@ -123,7 +123,7 @@ demo. Backups are suppressed, not rewritten. Single tenant, with no auth. The fu
 
 **Failure handling [R3]** (each has a test, listed in `TESTS.md`; two different causes are shown in the video: an *unavailable service* (flaky vendor, 1:45) and a *wrong plan* (validator, 1:25)): a vendor 500 or timeout is retried with backoff and then becomes `failed_manual`, with no green tick ·
 a DB that goes down pauses the request so it can resume, and no evidence pack is produced with gaps · invalid LLM JSON gets 1 retry, then human review · a wrong-person plan is
-rejected by the validator · residual PII makes the request "incomplete" with locations listed · a tampered audit row is named exactly · an unknown identity is
+rejected by the validator · residual PII makes the request "incomplete" with locations listed · a tampered audit row is named exactly, and a history rewritten *and* re-hashed is caught by the anchor printed in an earlier evidence PDF · an unknown identity is
 rejected · retention-flagged records are kept with their legal basis · an immutable backup is suppressed with an expiry.
 
 *Not legal advice.*
