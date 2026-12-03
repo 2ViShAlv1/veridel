@@ -112,7 +112,7 @@ AI-attributed identifier are marked **CONFIRM** in the plan, for the human appro
 | Is it stable? | 3 runs on freshly re-seeded data: identical findings, plan and expansions, all complete, 0 residual | [repeat](eval/results/repeat_ollama-local_u0003.json) |
 | Is the log tamper-evident? | Editing one row → `verify-chain` names exactly that row | [tamper](eval/results/tamper.json) |
 | Tests | **42/42 pass**, including every failure-table row | [TESTS.md](TESTS.md) |
-| Cost and speed | Rules-only ~2 s per request. Local Qwen ~2–3 min for the hard case on CPU, $0. Claude: **not measured** (no API key during the event) | LIMITATIONS.md |
+| Cost and speed | Rules-only ~2 s per request. Local Qwen ~2–3 min for the hard case on CPU, $0. Claude: **not measured** (no API key was available) | LIMITATIONS.md |
 
 ![Discovery ablation](eval/results/ablation.png)
 ![Completeness vs manual script](eval/results/completeness.png)
@@ -144,4 +144,4 @@ Screenshots of every state, including failures: [docs/screenshots/](docs/screens
 Two of its legal claims were wrong and are corrected everywhere else in this repo (see `AI_DEV_LOG.md` #1): the 48-hour
 notice applies only to Rule 8 inactivity erasure, and failing to erase is capped at ₹50 crore, not ₹250 crore.
 
-Built during the Global AI Builder's Challenge, 21–28 Nov 2026. See the git history and `PRIOR_WORK.md`.
+Built 21 Nov – 4 Dec 2026: first developed for the Global AI Builder's Challenge (21–28 Nov), then redesigned, hardened and deployed as a live demo for **INNOVATE INDIA – Hackathon 2026** (DevHarbour, Round 2). See the git history and `PRIOR_WORK.md`. Licence: MIT.

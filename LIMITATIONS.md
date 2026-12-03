@@ -22,7 +22,7 @@
   request in local mode takes ~3–10 min, versus ~2 s in rules-only mode. Fine for a 90-day legal deadline, slow for a live demo.
 * **A small local model is not good at everything.** On our ablation, Qwen 3B *lowered* field-classification F1 (0.844 → 0.822), so
   local mode uses rules for fields and the LLM only for identifier ownership, where it measurably helps. Claude may do better on fields;
-  that wasn't measured (no API key during the event).
+  that wasn't measured (no API key was available).
 * **The LLM sometimes returns invalid output.** During the completeness eval, Qwen's first plan draft for one customer failed schema validation;
   the retry was valid. Every LLM output is schema-checked, and the plan validator has the final word.
 * **Masking hides names.** The LLM sees `<W:Xxxxx>` instead of names. On our synthetic data this cost nothing measurable (masked ≥ unmasked on
@@ -30,7 +30,7 @@
 * **Ownership is still a judgement.** Qwen 3B leaves ~1 in 4 identifiers in notes "unclear" (not expanded, so a copy may be missed), and without
   the rules veto it made 1–2 dangerous attributions per 23. The veto removed them on dev and held-out notes, but a keyword veto can't
   catch every phrasing. That's why AI-only links are marked CONFIRM for the approver.
-* **Claude mode was not evaluated.** No API key was available during the event. The code path is implemented (schema output, refusal fallback, privacy guard) but untested against the live API.
+* **Claude mode was not evaluated.** No API key was available. The code path is implemented (schema output, refusal fallback, privacy guard) but untested against the live API.
 * **LLM nondeterminism.** Claude's current models don't accept `temperature`, so repeat runs can differ. Ollama runs with
   `temperature 0, seed 42`. The repeat-run eval reports how stable the results are.
 * **Free-text identity expansion is a judgement.** When the LLM says a number in a note belongs to the subject, that

@@ -79,7 +79,7 @@ Ownership benchmark (18 dev + 10 **held-out** notes in English/Hinglish/Hindi, 3
 useful for one narrow judgement (ownership) and harmful for others (field typing), so we use it only where it measurably helps. It
 still leaves 6/23 "unclear", and those copies are not expanded, so a human must look. Temperature-0 runs of the local model still
 varied across runs (1 vs 2 dangerous without the veto), which is why the veto and human confirmation exist. A second local model (Gemma 3 4B) made a dangerous error on a held-out note that the veto had never seen, and the veto removed it too, so the veto is not tuned to one model. Claude was **not measured**:
-no API key was available during the event. The code path, schema validation and refusal fallback are implemented.
+no API key was available. The code path, schema validation and refusal fallback are implemented.
 
 ### In development (Claude Code)  [A4]
 Claude Code (Opus 5.5) wrote most of the code under my direction. Every significant output was checked by a test, an eval or
