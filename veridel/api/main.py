@@ -2,11 +2,14 @@
 from __future__ import annotations
 
 import os
+import subprocess
+import sys
+import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Form, HTTPException, Request
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from sqlalchemy import select
@@ -20,6 +23,10 @@ templates = Jinja2Templates(directory=WEB / "templates")
 _IST = __import__("datetime").timezone(__import__("datetime").timedelta(hours=5, minutes=30))
 templates.env.filters["ist"] = lambda dt, fmt="%d %b %H:%M": dt.astimezone(_IST).strftime(fmt) + " IST" if dt else "—"
 RUNNING = {"discovering", "executing", "verifying"}
+# Public hosted demo (e.g. a Hugging Face Space): rules-only, a reset button, Mailpit proxied under /mailbox/.
+HOSTED = os.environ.get("VERIDEL_HOSTED_DEMO", "0") == "1"
+MAILPIT_INTERNAL = os.environ.get("MAILPIT_INTERNAL_URL", "")
+_reset_lock = threading.Lock()
 
 
 @asynccontextmanager
@@ -37,7 +44,8 @@ app.mount("/static", StaticFiles(directory=WEB / "static"), name="static")
 def ctx(request: Request, **kw) -> dict:
     s = settings()
     return {"request": request, "mailpit_url": os.environ.get("MAILPIT_PUBLIC_URL", "http://localhost:58025"),
-            "claude_available": bool(os.environ.get("ANTHROPIC_API_KEY")), "default_provider": s.llm_provider, **kw}
+            "claude_available": bool(os.environ.get("ANTHROPIC_API_KEY")), "default_provider": s.llm_provider,
+            "hosted_demo": HOSTED, "reset_state": request.query_params.get("reset", ""), **kw}
 
 
 def _detail(rid: str) -> dict:
@@ -204,6 +212,47 @@ def api_get(rid: str):
 def api_verify_chain():
     rep = audit.verify_chain()
     return JSONResponse(rep.__dict__, status_code=200 if rep.ok else 409)
+
+
+# ------------------------------------------------------------------ hosted demo only
+@app.post("/demo/reset")
+def demo_reset():
+    """Fresh synthetic ChaiCart + empty Veridel state, so every visitor of the public demo starts clean."""
+    if not HOSTED:
+        raise HTTPException(404)
+    if not _reset_lock.acquire(blocking=False):
+        return RedirectResponse("/?reset=busy", status_code=303)
+    try:
+        import httpx
+        init_db(drop=True)
+        subprocess.run([sys.executable, "-m", "demo.seed.generate"], check=True, timeout=300)
+        httpx.post(f"{settings().helpdesk_url}/admin/config", json={"mode": "first_n:2"}, timeout=5)
+        if MAILPIT_INTERNAL:
+            httpx.delete(f"{MAILPIT_INTERNAL}/mailbox/api/v1/messages", timeout=5)
+    finally:
+        _reset_lock.release()
+    return RedirectResponse("/?reset=done", status_code=303)
+
+
+@app.get("/mailbox")
+def mailbox_root():
+    if not MAILPIT_INTERNAL:
+        raise HTTPException(404)
+    return RedirectResponse("/mailbox/", status_code=307)
+
+
+@app.api_route("/mailbox/{path:path}", methods=["GET", "POST", "PUT", "DELETE"])
+async def mailbox(path: str, request: Request):
+    """The demo's simulated inbox (Mailpit runs with --webroot /mailbox/), served through the app's single port."""
+    if not MAILPIT_INTERNAL:
+        raise HTTPException(404)
+    import httpx
+    fwd = {k: v for k, v in request.headers.items() if k.lower() in ("content-type", "accept")}
+    async with httpx.AsyncClient(timeout=20) as c:
+        r = await c.request(request.method, f"{MAILPIT_INTERNAL}/mailbox/{path}", params=request.query_params,
+                            content=await request.body(), headers=fwd)
+    keep = {k: v for k, v in r.headers.items() if k.lower() in ("content-type", "cache-control", "location")}
+    return Response(r.content, status_code=r.status_code, headers=keep)
 
 
 @app.get("/healthz")

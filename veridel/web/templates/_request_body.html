@@ -1,25 +1,31 @@
+{% from "_icons.html" import sysicon, stepicon %}
 <div id="live" data-src="/requests/{{ r.id }}/partial" data-busy="{{ '1' if busy else '0' }}">
 {% set st = r.step_states or {} %}
 {% set labels = {'discover':'Discover','plan':'Plan','notify':'Notify','delete':'Delete','verify':'Verify','evidence':'Evidence pack'} %}
+{% set head_cls = 'ok' if r.status in ('complete','verified') else ('bad' if r.status in ('rejected','incomplete','paused','needs_manual_action') else ('warn' if r.status in ('plan_ready','received') else 'run')) %}
 <div class="card">
-  <div class="row" style="justify-content:space-between">
-    <div>
+  <div class="reqhead">
+    <div class="row" style="align-items:flex-start;gap:14px;flex-wrap:nowrap">
+      <div class="status-ic {{ head_cls }}">{{ '✓' if head_cls == 'ok' else ('!' if head_cls == 'bad' else ('?' if r.status == 'received' else ('…' if busy else '•'))) }}</div>
+      <div>
       <div class="mono muted small">{{ r.id }} · {{ 'Customer erasure request (trigger A)' if r.trigger == 'A_request' else 'Retention erasure (trigger B)' }}</div>
       <div class="big">
         {% if r.status == 'complete' %}Erased and verified{% elif r.status == 'rejected' %}Request rejected{% elif r.status == 'plan_ready' %}Plan ready for your approval{% elif r.status == 'incomplete' %}Incomplete: action needed{% elif r.status == 'paused' %}Paused{% elif r.status == 'needs_manual_action' %}Needs manual action{% elif r.status == 'received' %}Confirm the customer's identity{% else %}{{ r.status.replace('_',' ')|capitalize }}{% endif %}
         {% if busy %}<span class="spinner"></span>{% endif %}
       </div>
+      </div>
     </div>
-    <div class="small muted" style="text-align:right">
-      Received {{ r.received_at|ist('%d %b %Y, %H:%M') }}<br>
-      {% if r.status not in ('complete','rejected') %}Response due in <b style="color:var(--ink)">{{ days_left }} days</b> (DPDP Rules r.14(3)){% else %}Closed{% endif %}<br>
-      AI mode: <b style="color:var(--ink)">{{ r.llm_provider }}</b>
+    <div class="meta">
+      <span class="m">Received <b>{{ r.received_at|ist('%d %b %Y, %H:%M') }}</b></span>
+      <span class="m">{% if r.status not in ('complete','rejected') %}Response due in <b>{{ days_left }} days</b> · DPDP r.14(3){% else %}<b>Closed</b>{% endif %}</span>
+      <span class="m">AI mode <b>{{ r.llm_provider }}</b></span>
     </div>
   </div>
-  <div class="stepper" style="margin-top:14px">
+  <div class="stepper">
     {% for key in ['discover','plan','notify','delete','verify','evidence'] %}
     {% set s = st.get(key, {}) %}
     <div class="step {{ s.get('state','pending') }}">
+      {{ stepicon(key, s.get('state','pending')) }}
       <div class="n">0{{ loop.index }} · {{ s.get('state','pending').replace('_',' ') }}</div>
       <div class="t">{{ labels[key] }}</div>
       <div class="d">{{ s.get('detail','') }}</div>
@@ -57,8 +63,12 @@
     {% if r.status in ('complete','verified') %}<b>0 residual copies.</b> Every system was re-scanned after deletion.
     {% else %}<b>Not verified.</b> Some data is still present, or some steps need manual action. No green tick until it's fixed.{% endif %}
     <div class="small">{{ ver|length }} systems checked · retained records are listed with their legal basis</div>
+    {% set tot = namespace(kept=0, resid=0) %}
+    {% for v in ver.values() %}{% set tot.kept = tot.kept + (v.expected_remaining or [])|length %}{% set tot.resid = tot.resid + (v.residual or [])|length %}{% endfor %}
+    {% set kept, resid = tot.kept, tot.resid %}
+    <div class="kpis"><span><b>{{ resid }}</b> residual</span><span><b>{{ kept }}</b> kept with legal basis</span><span><b>{{ ver|length }}</b> systems re-scanned</span>{% if r.evidence_sha256 %}<span>evidence <span class="mono">{{ r.evidence_sha256[:10] }}…</span></span>{% endif %}</div>
   </div>
-  {% if r.evidence_sha256 %}<a class="btn" href="/requests/{{ r.id }}/evidence.pdf">Download evidence PDF</a>{% endif %}
+  {% if r.evidence_sha256 %}<a class="btn {{ 'big-ok' if r.status in ('complete','verified') }}" href="/requests/{{ r.id }}/evidence.pdf">Download evidence PDF</a>{% endif %}
 </div>
 {% endif %}
 
@@ -80,19 +90,19 @@
       {% if active.status == 'approved' %} · approved by {{ active.approved_by }}{% endif %}</div>
   </div>
   {% if active.plan_json.get('summary') %}<p class="small muted">{{ active.plan_json.summary }}</p>{% endif %}
-  <table style="margin-top:8px">
+  <div class="tablewrap" style="margin-top:10px"><table>
     <tr><th>#</th><th>System</th><th>Where</th><th>Action</th><th>Why / legal basis</th><th>Status</th></tr>
     {% for s in steps %}
     {% set sc = 'ok' if s.status in ('done','retained','suppressed') else ('bad' if s.status == 'failed_manual' else ('warn' if s.status == 'running' or s.attempts > 1 else 'grey')) %}
     <tr>
-      <td class="mono small">{{ s.ord }}</td><td>{{ s.system }}</td><td class="small">{{ s.container }}</td>
-      <td><span class="pill {{ 'warn' if s.action in ('retain','suppress') else '' }}">{{ s.action }}</span>{% if s.fields %}<div class="small muted">{{ s.fields|join(', ') }}</div>{% endif %}</td>
+      <td class="mono small muted">{{ s.ord }}</td><td><span class="sysname">{{ sysicon(s.system) }}{{ s.system }}</span></td><td class="small">{{ s.container }}</td>
+      <td><span class="act act-{{ s.action }}">{{ s.action }}</span>{% if s.fields %}<div class="small muted">{{ s.fields|join(', ') }}</div>{% endif %}</td>
       <td class="small">{{ s.legal_basis if s.legal_basis else s.rationale }}{% if s.retain_until %}<div class="muted">until {{ s.retain_until }}</div>{% endif %}</td>
       <td><span class="pill {{ sc }}">{{ s.status.replace('_',' ') }}</span>{% if s.attempts > 1 %}<div class="small muted">{{ s.attempts }} attempts</div>{% endif %}
         {% if s.last_error and s.status != 'done' %}<div class="small" style="color:var(--bad)">{{ s.last_error[:60] }}</div>{% endif %}</td>
     </tr>
     {% endfor %}
-  </table>
+  </table></div>
   {% if active.status == 'draft' and r.status == 'plan_ready' %}
   <div class="row" style="margin-top:14px">
     <form method="post" action="/requests/{{ r.id }}/approve"><button class="btn">Approve and erase</button></form>
@@ -116,11 +126,11 @@
     <div><div class="big">{{ d.get('expansions', [])|selectattr('owner','equalto','subject')|list|length }}</div><div class="l">extra identifiers linked</div></div>
     <div><div class="big">{{ d.get('near_misses', [])|length }}</div><div class="l">same-name records <b>not</b> linked</div></div>
   </div>
-  <div class="row small">{% for s, n in per_system.items() %}<span class="pill grey">{{ s }} · {{ n }}</span>{% endfor %}</div>
+  <div class="row small">{% for s, n in per_system.items() %}<span class="pill grey sysp">{{ sysicon(s) }}{{ s }} · {{ n }}</span>{% endfor %}</div>
 
   {% if d.get('expansions') %}
-  <h3>Identity expansion</h3>
-  <table>
+  <h3>Identity expansion · who owns each identifier</h3>
+  <div class="tablewrap"><table>
     <tr><th>Identifier</th><th>Found in</th><th>Decided by</th><th>Owner</th><th>Why</th></tr>
     {% for e in d.expansions %}
     <tr>
@@ -131,21 +141,21 @@
       <td class="small muted"><span title="{{ e.rationale }}">{{ e.rationale|truncate(170, killwords=False, end='…') }}</span></td>
     </tr>
     {% endfor %}
-  </table>
+  </table></div>
   {% endif %}
 
   <h3>Records</h3>
-  <table>
+  <div class="tablewrap"><table>
     <tr><th>#</th><th>System</th><th>Where</th><th>Linked by</th><th>Personal fields</th></tr>
     {% for f in findings %}
     <tr>
-      <td class="mono small">{{ f.id }}</td><td>{{ f.system }}</td>
+      <td class="mono small muted">{{ f.id }}</td><td><span class="sysname">{{ sysicon(f.system) }}{{ f.system }}</span></td>
       <td class="small">{{ f.container }}{% if f.date %} <span class="muted">({{ f.date }})</span>{% endif %}</td>
       <td class="small">{{ f.via }} · {{ f.matched_by|join(', ') }}</td>
       <td>{% for k, v in f.pii_fields.items() %}<span class="tag">{{ k.split('.')[-1] if k|length > 22 else k }}: {{ v|join('/') }}</span>{% endfor %}</td>
     </tr>
     {% endfor %}
-  </table>
+  </table></div>
 </div>
 {% endif %}
 
@@ -153,15 +163,15 @@
 {% if ver %}
 <div class="card">
   <h2>Verification re-scan</h2>
-  <table>
+  <div class="tablewrap"><table>
     <tr><th>System</th><th>Result</th><th>Residual</th><th>Kept on purpose</th></tr>
     {% for s, v in ver.items() %}
-    <tr><td>{{ s }}</td>
+    <tr><td><span class="sysname">{{ sysicon(s) }}{{ s }}</span></td>
       <td>{% if v.passed %}<span class="pill ok">PASS</span>{% else %}<span class="pill bad">FAIL</span>{% endif %}</td>
       <td>{{ v.residual|length }}{% for x in v.residual[:3] %}<div class="small mono muted">{{ x.container }} #{{ x.record_hash[:8] }}</div>{% endfor %}</td>
       <td class="small">{% if v.expected_remaining %}{{ v.expected_remaining|length }} · {{ (v.expected_remaining|map(attribute='reason')|unique|list)[0]|truncate(110, killwords=False, end='…') }}{% else %}<span class="muted">—</span>{% endif %}</td></tr>
     {% endfor %}
-  </table>
+  </table></div>
 </div>
 {% endif %}
 
