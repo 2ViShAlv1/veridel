@@ -88,7 +88,8 @@ def verify_chain(anchor: list[str] = typer.Option([], "--anchor", help="SEQ:HASH
 
 
 @app.command()
-def tamper(seq: int, field: str = "event", value: str = "step_done_EDITED"):
+def tamper(seq: int = typer.Option(..., "--seq", help="audit_log row to edit"), field: str = "event",
+           value: str = "step_done_EDITED"):
     """DEMO ONLY: simulate an insider editing one audit row directly in the database."""
     from sqlalchemy import text
     from .models import session

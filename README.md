@@ -111,7 +111,7 @@ AI-attributed identifier are marked **CONFIRM** in the plan, for the human appro
 | Does masking cost accuracy? | Not here: masked was as good as or better than unmasked (ownership 16/23 vs 13/23; same customer-level recall) | ablation + ownership |
 | Is it stable? | 3 runs on freshly re-seeded data: identical findings, plan and expansions, all complete, 0 residual | [repeat](eval/results/repeat_ollama-local_u0003.json) |
 | Is the log tamper-evident? | Editing one row → `verify-chain` names exactly that row | [tamper](eval/results/tamper.json) |
-| Tests | **40/40 pass**, including every failure-table row | [TESTS.md](TESTS.md) |
+| Tests | **42/42 pass**, including every failure-table row | [TESTS.md](TESTS.md) |
 | Cost and speed | Rules-only ~2 s per request. Local Qwen ~2–3 min for the hard case on CPU, $0. Claude: **not measured** (no API key during the event) | LIMITATIONS.md |
 
 ![Discovery ablation](eval/results/ablation.png)

@@ -94,7 +94,7 @@ a review, and the outcomes are logged in `AI_DEV_LOG.md`. Examples:
 ## 4. Access, use and results  [V3, R1, R2]
 * Repo: https://github.com/2ViShAlv1/veridel · one command: `cp .env.example .env && docker compose up --build`, then open http://localhost:8000.
 * Video: {VIDEO_URL}
-* Results: `eval/results/` (ablation, ownership benchmark, completeness vs manual script, 3 identical repeat runs, tamper test). **40/40 tests pass** (`TESTS.md`). Screenshots: `docs/screenshots/`.
+* Results: `eval/results/` (ablation, ownership benchmark, completeness vs manual script, 3 identical repeat runs, tamper test). **42/42 tests pass** (`TESTS.md`). Screenshots: `docs/screenshots/`.
 * **Practical to run [V3]:** self-hosted on the startup's own server: ~3 GB RAM, no GPU, no paid service needed (rules-only and
   local-LLM modes are free and run offline). The one real requirement, credentials for each system, is the same access the
   manual script already needs; vendors are reached through their own deletion APIs.

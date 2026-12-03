@@ -39,7 +39,7 @@
 * **Names alone never link records.** That's safe (the same-name decoy is never touched), but a record that contains only a
   name and nothing else (e.g. a handwritten note scan) will be missed.
 * **Backups are not rewritten.** They're suppressed, and the suppression list is re-applied on restore. Data persists until backup rotation (default 30 days).
-* **Retention rules are defaults** (CGST invoices, r.8(3) logs). The CGST period is marked *verify before relying on it*.
+* **Retention rules are defaults** (CGST invoices, r.8(3) logs). The CGST 72-month period is checked against secondary copies of the Act, not the Gazette; the income-tax retention period (new Income-tax Act 2025, s.62) is not shipped and still needs checking.
 * **Single tenant, no auth/RBAC.** The dashboard has no login. Production auth, a signed DPA and cloud deployment are out of scope.
 * **The audit chain lives in the same database it protects.** Someone with write access could rewrite history and recompute every
   hash, and `verify-chain` alone would still pass. Each evidence PDF prints an anchor (entry number + head hash); keeping those PDFs

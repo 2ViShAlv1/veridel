@@ -64,8 +64,8 @@ Status: ✅ PIB confirms ₹250 crore is the cap for the security-safeguards fai
 
 | Record type | Rule | Status |
 |---|---|---|
-| Tax invoices / books of account | CGST Act s.36: retain until 72 months after the due date of the annual return | ❓ verify before citing |
-| Income-tax books | Income-tax Act s.44AA / Rule 6F: 6 years | ❓ verify before citing |
+| Tax invoices / books of account | CGST Act s.36: retain until 72 months after the due date of the annual return (longer while an appeal or proceeding is pending: 1 year after its disposal, if later). **This is the rule Veridel ships** | 🟡 consistent across secondary copies of s.36 and a CBIC GST flier (checked 4 Dec 2026); not yet read in the Gazette text |
+| Income-tax books | The Income-tax Act, 2025 (in force 1 Apr 2026) moved this from s.44AA / Rule 6F (6 years) to **s.62 / Income-tax Rules 2026 r.46**. Commentary on the draft r.46 mentions 7 tax years; the notified period was not confirmed. **Not shipped as a policy rule** | ❓ verify before citing |
 | Processing logs | DPDP Rules 8(3): at least 1 year (see above) | 🟡 |
 
 Retained records are **kept with their legal basis recorded** and appear in the evidence pack as "retained (legal basis)", never as "deleted".

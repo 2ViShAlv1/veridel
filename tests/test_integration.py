@@ -227,6 +227,29 @@ def test_tampered_audit_row_is_detected_exactly(manifest):
     assert audit.verify_chain().ok
 
 
+def test_cli_tamper_then_verify_chain_names_the_row(manifest):
+    """The exact commands shown in the demo video: `veridel tamper --seq N`, then `veridel verify-chain`."""
+    from sqlalchemy import text
+    from typer.testing import CliRunner
+    from veridel.cli import app
+    for i in range(2):
+        audit.append("test_event", {"i": i})
+    target = audit.verify_chain().entries
+    with session() as s:
+        orig = s.execute(text("select event from audit_log where seq=:s"), {"s": target}).scalar()
+    run = CliRunner()
+    try:
+        r = run.invoke(app, ["tamper", "--seq", str(target)])
+        assert r.exit_code == 0, r.output
+        r = run.invoke(app, ["verify-chain"])
+        assert r.exit_code == 1 and f"CHAIN BROKEN at entry #{target}" in r.output
+    finally:
+        with session() as s:
+            s.execute(text("update audit_log set event=:e where seq=:s"), {"e": orig, "s": target})
+            s.commit()
+    assert run.invoke(app, ["verify-chain"]).exit_code == 0
+
+
 def test_rewritten_history_is_caught_by_an_external_anchor(manifest):
     """An insider edits an old row AND recomputes every later hash: verify_chain passes, the PDF's anchor does not."""
     from sqlalchemy import text

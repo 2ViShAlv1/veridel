@@ -388,6 +388,8 @@ async def main(a):
                 return [l for l in (r.stdout + r.stderr).strip().splitlines() if l.strip()][-3:]
             out1 = cli("tamper", "--seq", "30")
             out2 = cli("verify-chain")
+            if not any("CHAIN BROKEN" in l for l in out2):  # never record a tamper demo that didn't tamper
+                raise SystemExit(f"tamper demo failed: {out1} / {out2}")
 
             async def s_tamper():
                 p = work / "term.html"
