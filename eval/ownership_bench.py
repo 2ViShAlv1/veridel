@@ -78,9 +78,11 @@ def build_cases(seed: int = 11, notes=None, split: str = "dev"):
 
 
 def run(setup: str, cases) -> dict:
-    provider, raw = {"rules": ("rules-only", False), "qwen-masked": ("ollama-local", False),
-                     "qwen-raw": ("ollama-local", True), "claude-masked": ("claude", False)}[setup]
-    llm = LLM(provider, allow_raw_egress=raw)
+    provider, raw, model = {"rules": ("rules-only", False, None), "qwen-masked": ("ollama-local", False, None),
+                            "qwen-raw": ("ollama-local", True, None), "claude-masked": ("claude", False, None),
+                            # A1 comparison: a second small local model, same masked prompts and code path
+                            "gemma3-4b-masked": ("ollama-local", False, "gemma3:latest")}[setup]
+    llm = LLM(provider, model=model, allow_raw_egress=raw)
     sd = SubjectDiscovery({}, [], llm if llm.enabled else None, raw_context=raw)
     start, t0 = len(CALLS), time.time()
     rows = []
@@ -138,13 +140,13 @@ def main() -> None:
          "identifier attributed to the customer (would delete someone else's data). *Unclear* = not expanded (safe, may miss a copy). "
          "The kinship veto (rules can only downgrade 'subject' to 'unclear') was designed after the dev-set error analysis; "
          "the held-out notes were written afterwards to check it.", "",
-         "| Set-up | Split | Veto | Correct | Dangerous | Customer's id missed | Unclear | Accuracy |", "|---|---|---|---|---|---|---|---|"]
+         "| Set-up | Split | Veto | Correct | Dangerous | Customer's id missed | Unclear | Accuracy | Run time (all 34 ids, CPU) |", "|---|---|---|---|---|---|---|---|---|"]
     for s, r in out.items():
         for split in ("dev", "heldout"):
             for variant in (("no_veto", "product") if s != "rules" else ("product",)):
                 t = r[f"{split}_{variant}"]
                 L.append(f"| {s} | {split} | {'on' if variant == 'product' else 'off'} | {t['correct']}/{t['n']} | **{t['dangerous']}** | "
-                         f"{t['missed_subject']} | {t['unclear']} | {t['accuracy']:.2f} |")
+                         f"{t['missed_subject']} | {t['unclear']} | {t['accuracy']:.2f} | {r['seconds']}s |")
     L += ["", "Dev notes:", ""] + [f"{i + 1}. {t}" for i, t in enumerate(NOTES)]
     L += ["", "Held-out notes:", ""] + [f"{i + 1}. {t}" for i, t in enumerate(HELDOUT)]
     Path("eval/results/ownership_bench.md").write_text("\n".join(L) + "\n")

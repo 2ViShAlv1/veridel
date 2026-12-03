@@ -70,13 +70,15 @@ Ownership benchmark (18 dev + 10 **held-out** notes in English/Hinglish/Hindi, 3
 | Rules only | 0/23 (all "unclear") | 0 | 0/11 | 0 |
 | Qwen 3B masked, no veto | 16/23 | 1 (2 in an earlier run) | 7/11 | 0 |
 | **Qwen 3B masked + rules veto (shipped)** | **16/23** | **0** | **7/11** | **0** |
+| Gemma 3 4B masked, no veto (second local model) | 15/23 | 0 | 8/11 | 1 |
+| Gemma 3 4B masked + rules veto | 15/23 | 0 | 8/11 | **0** |
 
 \*dangerous = a third party's identifier attributed to the customer (would delete someone else's data).
 
 **What it shows about the limits [A3]:** masking did *not* cost accuracy here (ownership was 16/23 masked vs 13/23 unmasked). A 3B model is
 useful for one narrow judgement (ownership) and harmful for others (field typing), so we use it only where it measurably helps. It
 still leaves 6/23 "unclear", and those copies are not expanded, so a human must look. Temperature-0 runs of the local model still
-varied across runs (1 vs 2 dangerous without the veto), which is why the veto and human confirmation exist. Claude was **not measured**:
+varied across runs (1 vs 2 dangerous without the veto), which is why the veto and human confirmation exist. A second local model (Gemma 3 4B) made a dangerous error on a held-out note that the veto had never seen, and the veto removed it too, so the veto is not tuned to one model. Claude was **not measured**:
 no API key was available during the event. The code path, schema validation and refusal fallback are implemented.
 
 ### In development (Claude Code)  [A4]

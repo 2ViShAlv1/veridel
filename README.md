@@ -107,7 +107,7 @@ AI-attributed identifier are marked **CONFIRM** in the plan, for the human appro
 |---|---|---|
 | Does Veridel leave copies behind? | **0 residual** for all 3 test customers (independent checker). A typical manual script (delete the user row and the CRM contact) **missed 5, 4 and 13 copies** | [completeness](eval/results/completeness_ollama-local.md) |
 | Does AI help discovery? | Customer-level recall **0.990 → 1.000** (precision 1.000). The miss was a helpdesk ticket filed from the customer's *new* number, mentioned only in a Hinglish note | [ablation](eval/results/discovery_ablation.md) |
-| Can it tell whose number it is? | Rules: 0/23 decided (safe, never guesses). Qwen 3B masked: **16/23 correct, 0 dangerous** with the veto (1–2 dangerous without it across runs); held-out notes 7/11, **0 dangerous** | [ownership](eval/results/ownership_bench.md) |
+| Can it tell whose number it is? | Rules: 0/23 decided (safe, never guesses). Qwen 3B masked: **16/23 correct, 0 dangerous** with the veto (1–2 dangerous without it across runs); held-out notes 7/11, **0 dangerous**. A second local model (Gemma 3 4B, same masked prompts): 15/23 and 8/11; its one dangerous held-out error was also removed by the veto | [ownership](eval/results/ownership_bench.md) |
 | Does masking cost accuracy? | Not here: masked was as good as or better than unmasked (ownership 16/23 vs 13/23; same customer-level recall) | ablation + ownership |
 | Is it stable? | 3 runs on freshly re-seeded data: identical findings, plan and expansions, all complete, 0 residual | [repeat](eval/results/repeat_ollama-local_u0003.json) |
 | Is the log tamper-evident? | Editing one row → `verify-chain` names exactly that row | [tamper](eval/results/tamper.json) |
