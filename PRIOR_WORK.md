@@ -6,6 +6,6 @@ The author built an earlier, separate project in Oct 2026: "Ghost Data Still Exi
 
 | Date | What was reused | From | Where in Veridel |
 |---|---|---|---|
-| — | Nothing reused yet | — | — |
+| — | Nothing reused | — | — |
 
 The general idea (auditing whether deleted data still exists) overlaps with the earlier project. All Veridel code, data, recognisers and evaluation were written during the event; see the git history.

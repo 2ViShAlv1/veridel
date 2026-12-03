@@ -1,5 +1,5 @@
 # Convenience targets. All use the local uv venv against the running compose stack.
-.PHONY: up seed test eval charts tests-md scan
+.PHONY: up seed test eval charts tests-md scan reset
 up:        ; docker compose up --build -d
 seed:      ; uv run python -m demo.seed.generate
 test:      ; uv run pytest -q --junitxml=eval/results/junit.xml
