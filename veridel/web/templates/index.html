@@ -15,6 +15,21 @@
 </section>
 <div class="grid">
   <div>
+    {% if hosted_demo %}
+    <div class="card note small">
+      <b>Public demo</b> · one shared instance on a free host, running in <b>rules-only</b> mode. The local-LLM run is in the demo video.
+      The one-time code arrives in the <a href="{{ mailpit_url }}" target="_blank" rel="noopener">simulated mailbox</a>. Customers to try:
+      <ul style="margin:6px 0 0;padding-left:18px">
+        <li><span class="mono">rohit.malhotra91@example.com</span>: watch the flaky helpdesk vendor fail twice, retry, and succeed.</li>
+        <li><span class="mono">kavya.reddy84@example.org</span>: the hard case (legacy table, KYC PDF, a same-name customer).
+          <b>Honest note:</b> rules-only misses 1 of her 27 copies, a helpdesk ticket filed from her new number that appears only in a Hinglish note.
+          The local-LLM mode finds it (demo video; <a href="https://github.com/2ViShAlv1/veridel/blob/main/eval/results/discovery_ablation.md" target="_blank" rel="noopener">measured</a>).</li>
+      </ul>
+      {% if reset_state == 'done' %}<div style="margin-top:6px"><b>Demo data reset.</b> ChaiCart was re-seeded with fresh synthetic data.</div>{% endif %}
+      {% if reset_state == 'busy' %}<div style="margin-top:6px">A reset is already running. Reload in a few seconds.</div>{% endif %}
+      <form method="post" action="/demo/reset" style="margin-top:10px"><button class="btn ghost" type="submit">Reset demo data (~30 s)</button></form>
+    </div>
+    {% endif %}
     <div class="card">
       <h2>New erasure request</h2>
       <p class="small muted" style="margin-top:-6px">A customer asked to have their data erased (DPDP Act s.12(3)). Enter what they gave you.</p>
@@ -33,15 +48,6 @@
         <p class="small muted" style="margin:10px 0 0">Try <span class="mono">kavya.reddy84@example.org</span>: her data is in 7 systems, including a Hinglish support note.</p>
       </form>
     </div>
-    {% if hosted_demo %}
-    <div class="card note small">
-      <b>Public demo</b> · one shared instance on a free host, running in <b>rules-only</b> mode. The local-LLM run is in the demo video.
-      Try <span class="mono">kavya.reddy84@example.org</span>; the one-time code arrives in the <a href="{{ mailpit_url }}" target="_blank" rel="noopener">simulated mailbox</a>.
-      {% if reset_state == 'done' %}<div style="margin-top:6px"><b>Demo data reset.</b> ChaiCart was re-seeded with fresh synthetic data.</div>{% endif %}
-      {% if reset_state == 'busy' %}<div style="margin-top:6px">A reset is already running. Reload in a few seconds.</div>{% endif %}
-      <form method="post" action="/demo/reset" style="margin-top:10px"><button class="btn ghost" type="submit">Reset demo data (~30 s)</button></form>
-    </div>
-    {% endif %}
     <div class="card small muted">
       <b style="color:var(--ink)">What happens next</b>
       <ol style="padding-left:18px;margin:8px 0 0">

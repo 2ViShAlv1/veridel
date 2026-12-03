@@ -9,7 +9,7 @@ wait_for() { for _ in $(seq 1 120); do if eval "$2" >/dev/null 2>&1; then log "$
 # Postgres
 if [ ! -d "$D/pg" ]; then
   echo veridel > "$D/pgpass"
-  "$PG/initdb" -D "$D/pg" -U veridel --pwfile="$D/pgpass" -A scram-sha-256 >/dev/null
+  "$PG/initdb" -D "$D/pg" -U veridel --pwfile="$D/pgpass" -A scram-sha-256 -E UTF8 --locale=C.UTF-8 >/dev/null
 fi
 "$PG/pg_ctl" -D "$D/pg" -l "$D/pg.log" -o "-c listen_addresses=127.0.0.1 -p 5432 -k /tmp" start >/dev/null
 wait_for postgres "PGPASSWORD=veridel $PG/psql -h 127.0.0.1 -U veridel -d postgres -c 'select 1'"
@@ -39,6 +39,8 @@ wait_for helpdesk "curl -sf http://127.0.0.1:58102/healthz"
 export VERIDEL_HASH_SALT=${VERIDEL_HASH_SALT:-$(python -c 'import secrets; print(secrets.token_hex(32))')}
 python -m veridel.cli init-db --drop
 python -m demo.seed.generate
+# Seeding resets the vendor mocks; re-arm the helpdesk's deliberate failures (500, then a timeout, then success).
+curl -sf -X POST http://127.0.0.1:58102/admin/config -H 'content-type: application/json' -d '{"mode":"first_n:2"}' >/dev/null
 
 log "Veridel on :7860"
 exec uvicorn veridel.api.main:app --host 0.0.0.0 --port 7860 --proxy-headers --forwarded-allow-ips='*'
