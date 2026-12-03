@@ -287,6 +287,23 @@ def test_rewritten_history_is_caught_by_an_external_anchor(manifest):
     assert audit.verify_chain().ok and audit.check_anchor(anchor_seq, anchor_hash)[0]
 
 
+def test_worker_loop_survives_a_database_error(monkeypatch):
+    """A demo reset drops the tables under a running worker; the loop must log it and keep serving, not die."""
+    from veridel import worker
+    calls = {"n": 0}
+
+    def flaky_work_once():
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise RuntimeError('relation "job" does not exist')
+        return False
+    monkeypatch.setattr(worker, "work_once", flaky_work_once)
+    monkeypatch.setattr(worker, "check_retention", lambda: None)
+    monkeypatch.setattr(worker.time, "sleep", lambda s: None)
+    worker.loop(poll=0, max_iterations=3)
+    assert calls["n"] == 3
+
+
 def test_unknown_identity_is_rejected():
     r = service.create_request({"EMAIL": ["nobody.here@example.com"]}, send_otp=False)
     assert r.status == "rejected"

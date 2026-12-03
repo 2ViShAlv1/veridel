@@ -25,7 +25,7 @@ a tamper-evident evidence PDF and hash-chained audit log.
 AI where it helps, measured: a small local LLM (Qwen 2.5 3B, zero data egress) decides whose phone number is in a Hinglish note
 ("naya number X… pati ka number Y"), seeing only masked text, never raw personal data. A rules veto stops it from attributing a
 relative's number to the customer. On synthetic ground truth: a typical manual script leaves 5, 4 and 13 copies behind for three
-customers; Veridel leaves 0 (independent checker). 42 automated tests cover every failure case (vendor down, DB down, wrong-person
+customers; Veridel leaves 0 (independent checker). 43 automated tests cover every failure case (vendor down, DB down, wrong-person
 plan, tampered log).
 
 Honest limits: all data is synthetic, the CRM and helpdesk are mocks, emails are simulated, and the public demo runs in rules-only mode
@@ -36,5 +36,5 @@ Honest limits: all data is synthetic, the CRM and helpdesk are mocks, emails are
 Python 3.12 · FastAPI + Jinja (server-rendered dashboard) · PostgreSQL · MongoDB · S3 (SeaweedFS) · Microsoft Presidio + spaCy with
 custom Indian recognisers (Aadhaar with Verhoeff checksum, PAN, GSTIN with checksum, +91 mobile in 8 formats, UPI, IFSC, PIN) ·
 Ollama running Qwen 2.5 3B locally (optional Claude API on masked metadata) · JSON-schema-validated LLM output · SQLAlchemy ·
-WeasyPrint (evidence PDF) · SHA-256 hash-chained audit log · Mailpit (simulated email) · Docker Compose · pytest (42 tests) ·
+WeasyPrint (evidence PDF) · SHA-256 hash-chained audit log · Mailpit (simulated email) · Docker Compose · pytest (43 tests) ·
 Hugging Face Spaces (live demo)

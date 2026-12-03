@@ -104,18 +104,25 @@ def check_retention() -> None:
         enqueue("discover", rid)
 
 
-def loop(poll: float = 0.5) -> None:
+def loop(poll: float = 0.5, max_iterations: int | None = None) -> None:
     init_db()
     recover_stale()
-    last_ret = 0.0
-    while True:
+    last_ret, n = 0.0, 0
+    while max_iterations is None or n < max_iterations:
+        n += 1
         if time.time() - last_ret > 5:
             last_ret = time.time()
             try:
                 check_retention()
             except Exception:  # noqa: BLE001 - never kill the worker loop
                 traceback.print_exc()
-        if not work_once():
+        try:
+            worked = work_once()
+        except Exception:  # noqa: BLE001 - e.g. tables dropped by a demo reset: log, back off, keep serving
+            traceback.print_exc()
+            worked = False
+            time.sleep(max(poll, 2.0))
+        if not worked:
             time.sleep(poll)
 
 
