@@ -79,15 +79,19 @@ class CDP:
     async def reader(self):
         async for msg in self.ws:
             m = json.loads(msg)
-            if "id" in m and m["id"] in self.wait:
-                self.wait.pop(m["id"]).set_result(m)
+            fut = self.wait.pop(m.get("id"), None)
+            if fut is not None and not fut.done():  # a timed-out request's late reply is dropped
+                fut.set_result(m)
 
-    async def send(self, method, **params):
+    async def send(self, method, timeout=60, **params):
         self.i += 1
-        fut = asyncio.get_event_loop().create_future()
-        self.wait[self.i] = fut
-        await self.ws.send(json.dumps({"id": self.i, "method": method, "params": params}))
-        m = await asyncio.wait_for(fut, 60)
+        mid, fut = self.i, asyncio.get_event_loop().create_future()
+        self.wait[mid] = fut
+        await self.ws.send(json.dumps({"id": mid, "method": method, "params": params}))
+        try:
+            m = await asyncio.wait_for(fut, timeout)
+        finally:
+            self.wait.pop(mid, None)
         if "error" in m:
             raise RuntimeError(f"{method}: {m['error']}")
         return m.get("result", {})
@@ -113,15 +117,19 @@ window.__to = (text, sel) => { const el = __find(text, sel); if (!el) return fal
 class Recorder:
     def __init__(self, cdp, work: Path):
         self.cdp, self.work, self.seg, self.t0, self.on = cdp, work, None, 0.0, True
+        self.errors = 0
 
     async def capture_loop(self):
         while self.on:
             if self.seg is not None:
                 try:
-                    r = await self.cdp.send("Page.captureScreenshot", format="jpeg", quality=82)
+                    # Chrome drops a screenshot request issued mid-navigation without replying, so never wait long for one frame.
+                    r = await self.cdp.send("Page.captureScreenshot", timeout=2, format="jpeg", quality=82, optimizeForSpeed=True)
                     self.seg["frames"].append((time.time() - self.t0, base64.b64decode(r["data"])))
-                except Exception:
-                    pass
+                except Exception as ex:  # report, don't hide: a silent failure here gives a video with no frames
+                    self.errors += 1
+                    if self.errors <= 3:
+                        print(f"capture failed: {ex!r}"[:300], flush=True)
             await asyncio.sleep(1 / FPS)
 
     async def go(self, url):
@@ -292,7 +300,7 @@ async def main(a):
                 await rec.go(APP + "/")
                 await asyncio.sleep(1.5)
                 await rec.type("#email", EMAIL)
-                await cdp.js("document.querySelector('#provider').value='ollama-local'")
+                await cdp.js(f"document.querySelector('#provider').value='{a.provider}'")
                 await cdp.js("__hl('Local LLM', 'select, label, div')")
                 await asyncio.sleep(max(0.5, dur["start"] - 5))
                 await rec.click("Start request")
@@ -316,7 +324,7 @@ async def main(a):
 
             # 4 discovery (time-lapsed)
             async def s_discover():
-                await rec.until("!!document.querySelector('h1') && /approval|Plan ready/.test(document.querySelector('h1').innerText)", 900)
+                await rec.until("!!document.querySelector('.card .big') && /approval|Plan ready/.test(document.querySelector('.card .big').innerText)", 900)
                 await asyncio.sleep(1.0)
             await seg("discover", s_discover)
 
@@ -347,7 +355,7 @@ async def main(a):
                 await cdp.js("__to('Activity', 'h2')")
                 await rec.until("!!__find('step_retry')", 180, 0.5)
                 await cdp.js("__to('Activity', 'h2')")
-                await rec.until("!!document.querySelector('h1') && /verified|Erased|incomplete|manual/i.test(document.querySelector('h1').innerText)", 600, 0.7)
+                await rec.until("!!document.querySelector('.card .big') && /verified|Erased|incomplete|manual/i.test(document.querySelector('.card .big').innerText)", 600, 0.7)
                 await cdp.js("__to('Activity', 'h2')"); await asyncio.sleep(2.5)
             await seg("erase", s_erase)
 
@@ -431,4 +439,5 @@ if __name__ == "__main__":
     ap.add_argument("--voice", required=True)
     ap.add_argument("--out", default="demo.mp4")
     ap.add_argument("--work", default="/tmp/veridel-demo-video")
+    ap.add_argument("--provider", default="ollama-local", help="rules-only for a quick dry run of the recorder")
     asyncio.run(main(ap.parse_args()))
