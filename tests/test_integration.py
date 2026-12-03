@@ -227,6 +227,43 @@ def test_tampered_audit_row_is_detected_exactly(manifest):
     assert audit.verify_chain().ok
 
 
+def test_rewritten_history_is_caught_by_an_external_anchor(manifest):
+    """An insider edits an old row AND recomputes every later hash: verify_chain passes, the PDF's anchor does not."""
+    from sqlalchemy import text
+    for i in range(3):
+        audit.append("test_event", {"i": i})
+    rep = audit.verify_chain()
+    assert rep.ok
+    anchor_seq, anchor_hash = rep.entries, rep.head          # what an evidence PDF printed
+    audit.append("test_event", {"i": "after"})               # normal growth after the PDF was issued
+    assert audit.check_anchor(anchor_seq, anchor_hash)[0]
+
+    target = anchor_seq - 1
+    with session() as s:
+        orig = s.execute(text("select seq, event, prev_hash, hash from audit_log where seq >= :s order by seq"),
+                         {"s": target}).all()
+        prev = orig[0].prev_hash
+        for seq, event, _, _ in orig:                         # rewrite + recompute the rest of the chain
+            row = s.execute(audit.select(audit.AuditEntry).where(audit.AuditEntry.seq == seq)).scalar_one()
+            ev = "EDITED" if seq == target else event
+            h = audit.compute_hash(prev, audit._canonical(seq, row.ts, row.request_id, ev, row.payload))
+            s.execute(text("update audit_log set event=:e, prev_hash=:p, hash=:h where seq=:s"),
+                      {"e": ev, "p": prev, "h": h, "s": seq})
+            prev = h
+        s.commit()
+    try:
+        assert audit.verify_chain().ok                        # the chain alone can't see it
+        ok, msg = audit.check_anchor(anchor_seq, anchor_hash)
+        assert not ok and "rewritten" in msg
+    finally:
+        with session() as s:
+            for seq, event, p, h in orig:
+                s.execute(text("update audit_log set event=:e, prev_hash=:p, hash=:h where seq=:s"),
+                          {"e": event, "p": p, "h": h, "s": seq})
+            s.commit()
+    assert audit.verify_chain().ok and audit.check_anchor(anchor_seq, anchor_hash)[0]
+
+
 def test_unknown_identity_is_rejected():
     r = service.create_request({"EMAIL": ["nobody.here@example.com"]}, send_otp=False)
     assert r.status == "rejected"

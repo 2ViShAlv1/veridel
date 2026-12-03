@@ -119,7 +119,10 @@ This document is produced by Veridel and is <b>not legal advice</b>.</div>
 schema-validated, and every plan is checked by a rule validator before a human approves it.</p>
 <h2>8. Tamper-evident audit trail</h2>
 <table class='kv'><tr><td>Chain verification</td><td class='{'ok' if chain.ok else 'bad'}'>{'INTACT' if chain.ok else 'BROKEN at entry ' + str(chain.broken_at) + ': ' + e(chain.reason)}</td></tr>
-<tr><td>Chain head (SHA-256)</td><td class='mono'>{e(chain.head)}</td></tr><tr><td>Entries (all requests)</td><td>{chain.entries}</td></tr></table>
+<tr><td>Chain head (SHA-256)</td><td class='mono'>{e(chain.head)}</td></tr><tr><td>Entries (all requests)</td><td>{chain.entries}</td></tr>
+<tr><td>Anchor (keep this PDF)</td><td class='mono'>{chain.entries}:{e(chain.head)}</td></tr></table>
+<p class='muted'>The chain proves no single row was edited. To also prove history was not rewritten as a whole, an auditor
+holding this PDF runs <span class='mono'>veridel verify-chain --anchor {chain.entries}:&lt;hash above&gt;</span> at any later date.</p>
 <table><tr><th>Seq</th><th>Time (UTC)</th><th>Event</th><th>Entry hash</th></tr>{rows_audit}</table>
 <h2>Legal basis</h2>
 <p>DPDP Act 2023 s.8(7) (erase when consent is withdrawn or the purpose is served; cause Data Processors to erase), s.12(3)

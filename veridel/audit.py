@@ -89,6 +89,24 @@ def verify_chain() -> ChainReport:
     return ChainReport(True, len(rows), prev)
 
 
+def check_anchor(seq: int, expected_hash: str) -> tuple[bool, str]:
+    """Compare the chain with a head hash recorded OUTSIDE the database (e.g. printed in an earlier evidence PDF).
+
+    verify_chain() alone can't catch someone with write access who rewrites history and recomputes every hash after
+    it. An anchor can: the entry at `seq` must still carry exactly the hash the auditor kept.
+    """
+    rep = verify_chain()
+    if not rep.ok:
+        return False, f"chain broken at entry #{rep.broken_at}: {rep.reason}"
+    with session() as s:
+        e = s.execute(select(AuditEntry).where(AuditEntry.seq == seq)).scalar_one_or_none()
+    if e is None:
+        return False, f"entry #{seq} no longer exists (log truncated?)"
+    if e.hash != expected_hash.strip().lower():
+        return False, f"entry #{seq} hash differs from the anchor: history before it was rewritten"
+    return True, f"entry #{seq} matches the anchor; {rep.entries - seq} entries appended since"
+
+
 def head() -> str:
     with session() as s:
         last = s.execute(select(AuditEntry).order_by(AuditEntry.seq.desc()).limit(1)).scalar_one_or_none()

@@ -129,6 +129,7 @@ Screenshots of every state, including failures: [docs/screenshots/](docs/screens
 | Plan targets the wrong person | Plan validator | Plan rejected with reasons; rules fallback shown for approval | `test_plan_targeting_another_person_is_rejected` |
 | Residual PII after delete | Verify re-scan | Request "incomplete", residual locations listed, never a green tick | `test_residual_after_delete_makes_request_incomplete` |
 | Audit log tampered with | `verify-chain` | Reports the exact row | `test_tampered_audit_row_is_detected_exactly` |
+| Audit history rewritten *and* re-hashed (insider with DB write access) | `verify-chain --anchor SEQ:HASH`, using the anchor printed in an earlier evidence PDF | Reports that history before that entry was rewritten | `test_rewritten_history_is_caught_by_an_external_anchor` |
 | Unknown / unverified identity | Account lookup + OTP to registered email | Rejected, nothing searched | `test_unknown_identity_is_rejected` |
 | Retention-flagged record | Policy rule | Kept, with legal basis and expiry in the evidence | `test_retention_and_backup_handling` |
 | Backup can't be edited | Connector capability `immutable` | "suppressed: expires with rotation" + suppression list | `test_retention_and_backup_handling` |

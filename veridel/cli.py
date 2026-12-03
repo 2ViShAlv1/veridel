@@ -67,12 +67,23 @@ def evidence(rid: str):
 
 
 @app.command("verify-chain")
-def verify_chain():
+def verify_chain(anchor: list[str] = typer.Option([], "--anchor", help="SEQ:HASH from an evidence PDF (repeatable)")):
     rep = audit.verify_chain()
     if rep.ok:
         typer.secho(f"OK: {rep.entries} entries, head {rep.head}", fg="green")
     else:
         typer.secho(f"CHAIN BROKEN at entry #{rep.broken_at}: {rep.reason}", fg="red")
+        raise typer.Exit(1)
+    failed = False
+    for a in anchor:
+        seq, _, h = a.partition(":")
+        if not seq.strip().isdigit() or not h.strip():
+            typer.secho(f"bad anchor {a!r}: expected SEQ:HASH, as printed in the evidence PDF", fg="red")
+            raise typer.Exit(2)
+        ok, msg = audit.check_anchor(int(seq), h)
+        typer.secho(("ANCHOR OK: " if ok else "ANCHOR MISMATCH: ") + msg, fg="green" if ok else "red")
+        failed |= not ok
+    if failed:
         raise typer.Exit(1)
 
 

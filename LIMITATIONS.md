@@ -41,4 +41,8 @@
 * **Backups are not rewritten.** They're suppressed, and the suppression list is re-applied on restore. Data persists until backup rotation (default 30 days).
 * **Retention rules are defaults** (CGST invoices, r.8(3) logs). The CGST period is marked *verify before relying on it*.
 * **Single tenant, no auth/RBAC.** The dashboard has no login. Production auth, a signed DPA and cloud deployment are out of scope.
+* **The audit chain lives in the same database it protects.** Someone with write access could rewrite history and recompute every
+  hash, and `verify-chain` alone would still pass. Each evidence PDF prints an anchor (entry number + head hash); keeping those PDFs
+  outside the system and running `verify-chain --anchor` catches a rewrite. Production should also publish the head hash
+  somewhere independent (an RFC 3161 timestamp service, or a periodic signed email).
 * **Vendor deletion is trusted on receipt.** Veridel re-queries the vendor API to verify, but can't see inside the vendor's own backups.
