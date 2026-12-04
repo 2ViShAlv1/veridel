@@ -8,6 +8,8 @@
 **Built for:** the CTO or solo backend dev at a ~15-person Indian D2C startup with no privacy team. They get a DPDP
 erasure request and have 90 days to act on it (DPDP Rules 2025 r.14(3)).
 
+**Demo video (2:58):** https://drive.google.com/file/d/1uD5fjFLCam3HA2pVP6Zbeeiptni9B4Dg/view
+
 > ⚠️ **Demo honesty:** "ChaiCart" is a fictional company. **All data is synthetic.** The CRM and helpdesk are **mock**
 > vendors. The OTP and emails are **simulated** (Mailpit). The trigger-B notice window is **accelerated** in the demo.
 > **Not legal advice.** See [docs/LEGAL_BASIS.md](docs/LEGAL_BASIS.md) and [LIMITATIONS.md](LIMITATIONS.md).

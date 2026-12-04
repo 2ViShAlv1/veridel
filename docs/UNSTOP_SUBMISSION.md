@@ -8,7 +8,7 @@ Form: https://unstop.com/hackathons/innovate-hackathon-2026-devharbour-1792025 â
 | Project Name/Website Name * | Veridel: verified data erasure for Indian startups |
 | GitHub Repository Link * | https://github.com/2ViShAlv1/veridel |
 | Live Project / Deployed Website Link * | {LIVE_URL} *(the Hugging Face Space app link, e.g. https://USERNAME-veridel.hf.space)* |
-| Project Demo Video Link * | {VIDEO_URL} *(Google Drive link, "Anyone with the link: Viewer")* |
+| Project Demo Video Link * | https://drive.google.com/file/d/1uD5fjFLCam3HA2pVP6Zbeeiptni9B4Dg/view |
 | Project Category / Domain * | Cybersecurity & Digital Safety (Data Privacy) Â· AI & Emerging Technologies |
 
 ## Project Description *
