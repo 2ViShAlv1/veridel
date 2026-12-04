@@ -1,18 +1,36 @@
 {% extends "base.html" %}
 {% block title %}Erasure requests · Veridel{% endblock %}
 {% block body %}
-<section class="hero">
-  <h1>Delete a customer's data <em>everywhere</em>, then prove it.</h1>
-  <p>One erasure request under India's DPDP Act: Veridel finds every copy across databases, storage, logs, SaaS vendors and backups,
-     erases it with retries, re-scans to confirm nothing is left, and hands you a tamper-evident evidence pack.</p>
-  <div class="chips">
-    <span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3ee0b0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>7</b> systems scanned per request</span>
-    <span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3ee0b0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>AI sees <b>masked</b> text only</span>
-    <span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3ee0b0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>DPDP <b>90-day</b> clock tracked</span>
-    <span class="chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3ee0b0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><b>Hash-chained</b> audit + PDF</span>
+{% from "_icons.html" import sysicon, logo %}
+{% set check %}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3ee0b0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{% endset %}
+<section class="hero fade-in">
+  <div class="hero-copy">
+    <span class="eyebrow"><span class="live-dot"></span>DPDP Act 2023 · s.12(3) right to erasure</span>
+    <h1>Delete a customer's data <em>everywhere</em>, then prove it.</h1>
+    <p>One erasure request under India's DPDP Act: Veridel finds every copy across databases, storage, logs, SaaS vendors and backups,
+       erases it with retries, re-scans to confirm nothing is left, and hands you a tamper-evident evidence pack.</p>
+    <div class="chips">
+      <span class="chip">{{ check }}<b>7</b> systems scanned per request</span>
+      <span class="chip">{{ check }}AI sees <b>masked</b> text only</span>
+      <span class="chip">{{ check }}DPDP <b>90-day</b> clock tracked</span>
+      <span class="chip">{{ check }}<b>Hash-chained</b> audit + PDF</span>
+    </div>
+    <div class="flow"><span class="s">Discover</span>→<span class="s">Plan + validator</span>→<span class="s">Human approval</span>→<span class="s">Erase with retries</span>→<span class="s">Verify re-scan</span>→<span class="s">Evidence PDF</span></div>
   </div>
-  <div class="flow"><span class="s">Discover</span>→<span class="s">Plan + validator</span>→<span class="s">Human approval</span>→<span class="s">Erase with retries</span>→<span class="s">Verify re-scan</span>→<span class="s">Evidence PDF</span></div>
+  <div class="orbit" aria-hidden="true">
+    <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+    <div class="core">{{ logo() }}</div>
+    {% for name, label, x, y in [('postgres','Postgres',50,7),('mongo','Support desk',83,24),('s3','S3 exports',91,59),('logs','App logs',68,88),('crm','CRM vendor',32,88),('helpdesk','Helpdesk',9,59),('backup','Backups',17,24)] %}
+    <div class="node" style="left:{{ x }}%;top:{{ y }}%;animation-delay:{{ loop.index0 * 0.12 }}s">{{ sysicon(name) }}<span>{{ label }}</span></div>
+    {% endfor %}
+  </div>
 </section>
+<div class="kpis fade-in">
+  <div class="kpi"><div class="v">₹50 cr</div><div class="l">maximum penalty for failing to erase</div></div>
+  <div class="kpi"><div class="v">90 days</div><div class="l">to answer a request · DPDP Rules r.14(3)</div></div>
+  <div class="kpi"><div class="v">7 systems</div><div class="l">searched for every copy, incl. vendors + backups</div></div>
+  <div class="kpi good"><div class="v">0 left</div><div class="l">residual copies after Veridel (a manual script left 22)</div></div>
+</div>
 <div class="grid">
   <div>
     {% if hosted_demo %}
@@ -59,6 +77,7 @@
       </ol>
     </div>
   </div>
+  <div>
   <div class="card">
     <h2>Requests</h2>
     {% if not reqs %}<div class="muted" style="text-align:center;padding:38px 10px"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#c3cbe0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 8px"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>No requests yet. Start one on the left.</div>{% else %}
@@ -75,6 +94,21 @@
       </tr>
       {% endfor %}
     </table></div>{% endif %}
+  </div>
+  <div class="card results">
+    <h2>Measured, not claimed</h2>
+    <p class="small muted" style="margin-top:-8px">Copies left behind after erasure, counted by an independent checker on synthetic ground truth.</p>
+    {% for name, total, manual in [('Ananya Iyer',14,5),('Rohit Malhotra',10,4),('Kavya Reddy',27,13)] %}
+    <div class="cmp">
+      <div class="who"><b>{{ name }}</b><span class="muted small">{{ total }} copies in the systems</span></div>
+      <div class="bars">
+        <div class="bar"><span class="lbl">Manual script</span><span class="track"><span class="fill bad" style="width:{{ (manual / 27 * 100)|round(1) }}%"></span></span><b class="num bad">{{ manual }} left</b></div>
+        <div class="bar"><span class="lbl">Veridel</span><span class="track"><span class="fill ok" style="width:1.5%"></span></span><b class="num ok">0 left</b></div>
+      </div>
+    </div>
+    {% endfor %}
+    <p class="small muted" style="margin:12px 0 0">Source: <span class="mono">eval/results/completeness_ollama-local.md</span> · 43 automated tests cover vendor down, DB down, wrong-person plan and tampered log.</p>
+  </div>
   </div>
 </div>
 {% endblock %}
