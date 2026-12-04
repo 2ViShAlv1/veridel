@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ER-20261204-CDB4F1 · Veridel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.5l11 4.2v8.6c0 7-4.8 11.6-11 13.7C9.8 26.9 5 22.3 5 15.3V6.7z' fill='%233d5afe'/%3E%3Cpath d='M10.5 16.2l3.8 3.8 7.4-7.6' fill='none' stroke='white' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="static/app.css">
+</head>
+<body>
+<div style="background:#111827;color:#e5e7eb;font:14px/1.5 system-ui,sans-serif;padding:10px 18px"><b style="color:#fbbf24">Static snapshot of a real run</b> (4 Dec 2026, local Qwen 2.5 3B, synthetic data). Buttons step through the captured pages; nothing runs here. Run it live: <code>docker compose up</code> (<a href="https://github.com/2ViShAlv1/veridel" style="color:#93c5fd">GitHub</a>) · <a href="https://drive.google.com/file/d/1uD5fjFLCam3HA2pVP6Zbeeiptni9B4Dg/view" style="color:#93c5fd">demo video</a><div style="margin-top:6px;display:flex;gap:16px;flex-wrap:wrap">Tour: <a href="index.html" style="color:#fff;opacity:.85">Start</a> <a href="step-1-identity.html" style="color:#fff;opacity:.85">1 · Identity check</a> <a href="step-2-plan.html" style="color:#fff;font-weight:700;text-decoration:underline">2 · Discovery + plan</a> <a href="step-3-complete.html" style="color:#fff;opacity:.85">3 · Erased + verified</a> <a href="audit.html" style="color:#fff;opacity:.85">Audit log</a> <a href="retention.html" style="color:#fff;opacity:.85">Retention (trigger B)</a> <a href="mailbox.html" style="color:#fff;opacity:.85">Mailbox</a> <a href="evidence.pdf" style="color:#fff;opacity:.85">Evidence PDF</a></div></div>
+
+<div class="demo"><b>DEMO</b> ChaiCart is fictional · all data is synthetic · vendors are mocks · identity check and emails are simulated (Mailpit) · timers in trigger B are accelerated</div>
+<header>
+  <a class="logo" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d8cff"/><stop offset="1" stop-color="#22c39a"/></linearGradient></defs>
+<path d="M16 2.5l11 4.2v8.6c0 7-4.8 11.6-11 13.7C9.8 26.9 5 22.3 5 15.3V6.7z" fill="url(#vg)"/>
+<path d="M10.5 16.2l3.8 3.8 7.4-7.6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="wm">Veri<span>del</span></span><small>verified erasure</small></a>
+  <nav>
+    <a href="index.html" class="on">Erasure requests</a>
+    <a href="retention.html" class="">Retention (trigger B)</a>
+    <a href="audit.html" class="">Audit log</a>
+    <a href="mailbox.html" target="_blank" rel="noopener">Mailbox (Mailpit) ↗</a>
+  </nav>
+  <div class="ws"><span class="dot"></span>Workspace: <b>ChaiCart</b> · self-hosted</div>
+</header>
+<main>
+
+<p class="small"><a href="index.html">← All requests</a></p>
+
+<div id="live" data-src="/requests/ER-20261204-CDB4F1/partial" data-busy="0">
+
+
+
+<div class="card">
+  <div class="reqhead">
+    <div class="row" style="align-items:flex-start;gap:14px;flex-wrap:nowrap">
+      <div class="status-ic warn">•</div>
+      <div>
+      <div class="mono muted small">ER-20261204-CDB4F1 · Customer erasure request (trigger A)</div>
+      <div class="big">
+        Plan ready for your approval
+        
+      </div>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="m">Received <b>04 Dec 2026, 20:19 IST</b></span>
+      <span class="m">Response due in <b>89 days</b> · DPDP r.14(3)</span>
+      <span class="m">AI mode <b>ollama-local</b></span>
+    </div>
+  </div>
+  <div class="stepper">
+    
+    
+    <div class="step done">
+      <span class="stepdot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <div class="n">01 · done</div>
+      <div class="t">Discover</div>
+      <div class="d">20 records in 7 systems</div>
+    </div>
+    
+    
+    <div class="step awaiting_approval">
+      <span class="stepdot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></svg></span>
+      <div class="n">02 · awaiting approval</div>
+      <div class="t">Plan</div>
+      <div class="d">20 steps, drafted by rules</div>
+    </div>
+    
+    
+    <div class="step pending">
+      <span class="stepdot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></span>
+      <div class="n">03 · pending</div>
+      <div class="t">Notify</div>
+      <div class="d"></div>
+    </div>
+    
+    
+    <div class="step pending">
+      <span class="stepdot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span>
+      <div class="n">04 · pending</div>
+      <div class="t">Delete</div>
+      <div class="d"></div>
+    </div>
+    
+    
+    <div class="step pending">
+      <span class="stepdot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+      <div class="n">05 · pending</div>
+      <div class="t">Verify</div>
+      <div class="d"></div>
+    </div>
+    
+    
+    <div class="step pending">
+      <span class="stepdot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></span>
+      <div class="n">06 · pending</div>
+      <div class="t">Evidence pack</div>
+      <div class="d"></div>
+    </div>
+    
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="card">
+  <div class="row" style="justify-content:space-between">
+    <h2 style="margin:0">Deletion plan v1</h2>
+    <div class="small muted">drafted by <b>rules</b> · validator
+      <span class="pill ok">passed</span>
+      </div>
+  </div>
+  <p class="small muted">20 steps from the retention policy.</p>
+  <div class="tablewrap" style="margin-top:10px"><table>
+    <tr><th>#</th><th>System</th><th>Where</th><th>Action</th><th>Why / legal basis</th><th>Status</th></tr>
+    
+    
+    <tr>
+      <td class="mono small muted">1</td><td><span class="sysname"><span class="sys sys-helpdesk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/></svg></span>helpdesk</span></td><td class="small">tickets</td>
+      <td><span class="act act-delete">delete</span></td>
+      <td class="small">CONFIRM: linked only through an identifier the AI attributed to this customer. Personal data with no retention need: delete.</td>
+      <td><span class="pill grey">pending</span>
+        </td>
+    </tr>
+    
+    
+    <tr>
+      <td class="mono small muted">2</td><td><span class="sysname"><span class="sys sys-crm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 12 0v1"/><path d="M16 4a4 4 0 0 1 0 8M22 21v-1a6 6 0 0 0-4-5.6"/></svg></span>crm</span></td><td class="small">contacts</td>
+      <td><span class="act act-delete">delete</span></td>
+      <td class="small">Personal data with no retention need: delete.</td>
+      <td><span class="pill grey">pending</span>
+        </td>
+    </tr>
+    
+    
+    <tr>
+      <td class="mono small muted">3</td><td><span class="sysname"><span class="sys sys-mongo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 4 5 7.5 5 11a5 5 0 0 1-10 0c0-3.5 2-7 5-11z"/><path d="M12 9v13"/></svg></span>mongo</span></td><td class="small">chats</td>
+      <td><span class="act act-delete">delete</span></td>
+      <td class="small">Personal data with no retention need: delete.</td>
+      <td><span class="pill grey">pending</span>
+        </td>
+    </tr>
+    
+    
+    <tr>
+      <td class="mono small muted">4</td><td><span class="sysname"><span class="sys sys-mongo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 4 5 7.5 5 11a5 5 0 0 1-10 0c0-3.5 2-7 5-11z"/><path d="M12 9v13"/></svg></span>mongo</span></td><td class="small">tickets</td>
+      <td><span class="act act-delete">delete</span></td>
+      <td class="small">Personal data with no retention need: delete.</td>
+      <td><span class="pill grey">pending</span>
+        </td>
+    </tr>
+    
+    
+    <tr>
+      <td class="mono small muted">5</td><td><span class="sysname"><span class="sys sys-s3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l2 14h14l2-14"/><ellipse cx="12" cy="6" rx="9" ry="3"/></svg></span>s3</span></td><td class="small">analytics/exports/newsletter_2026.csv</td>
+      <td><span class="act act-rewrite">rewrite</span></td>
+      <td class="small">Shared export file: remove only the subject&#39;s row.</td>
+      <td><span class="pill grey">pending</span>
+        </td>
+    </tr>
+    
+    
+    <tr>
+      <td class="mono small muted">6</td><td><span class="sysname"><span class="sys sys-s3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l2 14h14l2-14"/><ellipse cx="12" cy="6" rx="9" ry="3"/></svg></span>s3</span></td><td class="small">analytics/exports/orders_2026-10.csv</td>
+      <td><span class="act act-rewrite">rewrite</span></td>
+      <td class="small">Shared export file: remove only the subject&#39;s row.</td>
+      <td><span class="pill grey">pending</span>
+        </td>
+    </tr>
+    
+    
+    <tr>
+      <td class="mono small muted">7</td><td><span class="sysname"><span class="sys sys-s3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l2 14h14l2-14"/><ellipse cx="12" cy="6" rx="9" ry="3"/></svg></span>s3</span></td><td class="small">kyc/u0003/aadhaar_3.pdf</td>
+      <td><span class="act act-delete">delete</span></td>
+      <td class="small">Personal data with no retention need: delete.</td>
+      <td><span class="pill grey">pending</span>
+        </td>
+    </tr>
+    
+    
+    <tr>
+      <td class="mono small muted">8</td><td><span class="sysname"><span class="sys sys-s3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l2 14h14l2-14"/><ellipse cx="12" cy="6" rx="9" ry="3"/></svg></span>s3</span></td><td class="small">kyc/u0003/pan_3.txt</td>
+      <td><span class="act act-delete">delete</span></td>
+      <td class="small">Personal data with no retention need: delete.</td>
+      <td><span class="pill grey">pending</span>
+        </td>
+    </tr>
+    
+    
+    <tr>
+      <td class="mono small muted">9</td><td><span class="sysname"><span class="sys sys-logs" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>logs</span></td><td class="small">app-2025-06-14.log</td>
+      <td><span class="act act-redact">redact</span></td>
+      <td class="small">Log line older than the r.8(3) one-year window: redact in place.</td>
+      <td><span class="pill grey">pending</span>
+        </td>
+    </tr>
+    
+    
+    <tr>
+      <td class="mono small muted">10</td><td><span class="sysname"><span class="sys sys-logs" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>logs</span></td><td class="small">app-2025-09-02.log</td>
+      <td><span class="act act-redact">redact</span></td>
+      <td class="small">Log line older than the r.8(3) one-year window: redact in place.</td>
+      <td><span class="pill grey">pending</span>
+        </td>
+    </tr>
+    
+    
+    <tr>
+      <td class="mono small muted">11</td><td><span class="sysname"><span class="sys sys-logs" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>logs</span></td><td class="small">app-2026-10-30.log</td>
+      <td><span class="act act-retain">retain</span></td>
+      <td class="small">DPDP Rules 2025 r.8(3): personal data, traffic data and logs of processing kept for at least one year from the date of processing (r.8 applies from 13 May 2027; enabled here in readiness mode). Access restricted; erased when the year ends.<div class="muted">until 2027-10-30</div></td>
+      <td><span class="pill grey">pending</span>
+        </td>
+    </tr>
+    
+    
+    <tr>
+      <td class="mono small muted">12</td><td><span class="sysname"><span class="sys sys-logs" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>logs</span></td><td class="small">app-2026-11-18.log</td>
+      <td><span class="act act-retain">retain</span></td>
+      <td class="small">DPDP Rules 2025 r.8(3): personal data, traffic data and logs of processing kept for at least one year from the date of processing (r.8 applies from 13 May 2027; enabled here in readiness mode). Access restricted; erased when the year ends.<div class="muted">until 2027-11-18</div></td>
+      <td><span class="pill grey">pending</span>
+        </td>
+    </tr>
+    
+    
+    <tr>
+      <td class="mono small muted">13</td><td><span class="sysname"><span class="sys sys-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>postgres</span></td><td class="small">invoices</td>
+      <td><span class="act act-retain">retain</span></td>
+      <td class="small">Tax record: CGST Act 2017 s.36 requires accounts and invoices to be kept until 72 months after the annual-return due date (verify before relying on it). DPDP Act s.8(7)/s.12(3) allow retention &#39;necessary for compliance with any law&#39;.<div class="muted">until 2033-07-17</div></td>
+      <td><span class="pill grey">pending</span>
+        </td>
+    </tr>
+    
+    
+    <tr>
+      <td class="mono small muted">14</td><td><span class="sysname"><span class="sys sys-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>postgres</span></td><td class="small">invoices</td>
+      <td><span class="act act-retain">retain</span></td>
+      <td class="small">Tax record: CGST Act 2017 s.36 requires accounts and invoices to be kept until 72 months after the annual-return due date (verify before relying on it). DPDP Act s.8(7)/s.12(3) allow retention &#39;necessary for compliance with any law&#39;.<div class="muted">until 2033-07-17</div></td>
+      <td><span class="pill grey">pending</span>
+        </td>
+    </tr>
+    
+    
+    <tr>
+      <td class="mono small muted">15</td><td><span class="sysname"><span class="sys sys-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>postgres</span></td><td class="small">orders</td>
+      <td><span class="act act-anonymise">anonymise</span><div class="small muted">awb_no, upi_id, user_id</div></td>
+      <td class="small">Row is referenced by a retained tax record: erase its personal fields, keep the row.</td>
+      <td><span class="pill grey">pending</span>
+        </td>
+    </tr>
+    
+    
+    <tr>
+      <td class="mono small muted">16</td><td><span class="sysname"><span class="sys sys-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>postgres</span></td><td class="small">orders</td>
+      <td><span class="act act-anonymise">anonymise</span><div class="small muted">awb_no, upi_id, user_id</div></td>
+      <td class="small">Row is referenced by a retained tax record: erase its personal fields, keep the row.</td>
+      <td><span class="pill grey">pending</span>
+        </td>
+    </tr>
+    
+    
+    <tr>
+      <td class="mono small muted">17</td><td><span class="sysname"><span class="sys sys-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>postgres</span></td><td class="small">addresses</td>
+      <td><span class="act act-delete">delete</span></td>
+      <td class="small">Personal data with no retention need: delete the row.</td>
+      <td><span class="pill grey">pending</span>
+        </td>
+    </tr>
+    
+    
+    <tr>
+      <td class="mono small muted">18</td><td><span class="sysname"><span class="sys sys-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>postgres</span></td><td class="small">legacy_customers</td>
+      <td><span class="act act-delete">delete</span></td>
+      <td class="small">Personal data with no retention need: delete the row.</td>
+      <td><span class="pill grey">pending</span>
+        </td>
+    </tr>
+    
+    
+    <tr>
+      <td class="mono small muted">19</td><td><span class="sysname"><span class="sys sys-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>postgres</span></td><td class="small">users</td>
+      <td><span class="act act-delete">delete</span></td>
+      <td class="small">Personal data with no retention need: delete the row.</td>
+      <td><span class="pill grey">pending</span>
+        </td>
+    </tr>
+    
+    
+    <tr>
+      <td class="mono small muted">20</td><td><span class="sysname"><span class="sys sys-backup" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></svg></span>backup</span></td><td class="small">chaicart-backup-2026-11-20.sql</td>
+      <td><span class="act act-suppress">suppress</span></td>
+      <td class="small">Backups are immutable; suppress and let the copy expire with rotation.</td>
+      <td><span class="pill grey">pending</span>
+        </td>
+    </tr>
+    
+  </table></div>
+  
+  <div class="row" style="margin-top:14px">
+    <form method="get" action="step-3-complete.html"><button class="btn">Approve and erase</button></form>
+    <form method="get" action="step-3-complete.html"><button class="btn secondary" name="dry_run" value="1">Dry run</button></form>
+    <form method="get" action="step-2-plan.html"><button class="btn ghost" name="inject_bad_step" value="1" title="Failure-injection demo">Test validator: inject a wrong-person step</button></form>
+  </div>
+  
+  
+</div>
+
+
+
+
+<div class="card">
+  <h2>Discovery</h2>
+  <div class="stats">
+    <div><div class="big">20</div><div class="l">records found</div></div>
+    <div><div class="big">7</div><div class="l">systems</div></div>
+    <div><div class="big">6</div><div class="l">extra identifiers linked</div></div>
+    <div><div class="big">4</div><div class="l">same-name records <b>not</b> linked</div></div>
+  </div>
+  <div class="row small"><span class="pill grey sysp"><span class="sys sys-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>postgres · 7</span><span class="pill grey sysp"><span class="sys sys-mongo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 4 5 7.5 5 11a5 5 0 0 1-10 0c0-3.5 2-7 5-11z"/><path d="M12 9v13"/></svg></span>mongo · 2</span><span class="pill grey sysp"><span class="sys sys-s3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l2 14h14l2-14"/><ellipse cx="12" cy="6" rx="9" ry="3"/></svg></span>s3 · 4</span><span class="pill grey sysp"><span class="sys sys-logs" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>logs · 4</span><span class="pill grey sysp"><span class="sys sys-crm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 12 0v1"/><path d="M16 4a4 4 0 0 1 0 8M22 21v-1a6 6 0 0 0-4-5.6"/></svg></span>crm · 1</span><span class="pill grey sysp"><span class="sys sys-backup" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></svg></span>backup · 1</span><span class="pill grey sysp"><span class="sys sys-helpdesk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/></svg></span>helpdesk · 1</span></div>
+
+  
+  <h3>Identity expansion · who owns each identifier</h3>
+  <div class="tablewrap"><table>
+    <tr><th>Identifier</th><th>Found in</th><th>Decided by</th><th>Owner</th><th>Why</th></tr>
+    
+    <tr>
+      <td><span class="tag">PHONE</span> <span class="mono small muted">#ab7e940f</span></td>
+      <td class="small">F001 · phone</td>
+      <td class="small">structured</td>
+      <td><span class="pill ok">subject</span></td>
+      <td class="small muted"><span title="found in a structured field of the subject&#39;s own record">found in a structured field of the subject&#39;s own record</span></td>
+    </tr>
+    
+    <tr>
+      <td><span class="tag">UPI</span> <span class="mono small muted">#5c631c8a</span></td>
+      <td class="small">F012 · upi_id</td>
+      <td class="small">structured</td>
+      <td><span class="pill ok">subject</span></td>
+      <td class="small muted"><span title="found in a structured field of the subject&#39;s own record">found in a structured field of the subject&#39;s own record</span></td>
+    </tr>
+    
+    <tr>
+      <td><span class="tag">GSTIN</span> <span class="mono small muted">#50931478</span></td>
+      <td class="small">F014 · gstin</td>
+      <td class="small">structured</td>
+      <td><span class="pill ok">subject</span></td>
+      <td class="small muted"><span title="found in a structured field of the subject&#39;s own record">found in a structured field of the subject&#39;s own record</span></td>
+    </tr>
+    
+    <tr>
+      <td><span class="tag">PAN</span> <span class="mono small muted">#c30095a8</span></td>
+      <td class="small">F016 · ref_no</td>
+      <td class="small">structured</td>
+      <td><span class="pill ok">subject</span></td>
+      <td class="small muted"><span title="found in a structured field of the subject&#39;s own record">found in a structured field of the subject&#39;s own record</span></td>
+    </tr>
+    
+    <tr>
+      <td><span class="tag">PHONE</span> <span class="mono small muted">#8fe09d7a</span></td>
+      <td class="small">F016 · notes</td>
+      <td class="small">llm</td>
+      <td><span class="pill ok">subject</span></td>
+      <td class="small muted"><span title="emergency contact: &lt;W:Xxxxx&gt; ji ne call kiya, bola naya number &lt;PHONE_1 UNKNOWN shape=NN NNN NN NNN&gt; pe WhatsApp karo. ग्राहक &lt;HI&gt; &lt;HI&gt; ने कहा कि &lt;HI&gt; &lt;HI&gt; &lt;HI&gt; &lt;HI&gt; वाले &lt;HI&gt; पर &lt;HI&gt;">emergency contact: &lt;W:Xxxxx&gt; ji ne call kiya, bola naya number &lt;PHONE_1 UNKNOWN shape=NN NNN NN NNN&gt; pe WhatsApp karo. ग्राहक &lt;HI&gt; &lt;HI&gt; ने कहा कि &lt;HI&gt; &lt;HI&gt; &lt;HI&gt; &lt;HI&gt;…</span></td>
+    </tr>
+    
+    <tr>
+      <td><span class="tag">PHONE</span> <span class="mono small muted">#42827fc4</span></td>
+      <td class="small">F016 · notes</td>
+      <td class="small">llm</td>
+      <td><span class="pill warn">third party</span></td>
+      <td class="small muted"><span title="emergency contact: &lt;W:Xxxxx&gt; ji ne call kiya, bola naya number &lt;PHONE_1 UNKNOWN shape=NN NNN NN NNN&gt; pe WhatsApp karo. Emergency ke liye pati ka number &lt;PHONE_2 UNKNOWN shape=+NN NNNNN NNNNN&gt;. ग्राहक &lt;HI&gt; &lt;HI&gt; ने कहा कि &lt;HI&gt; &lt;HI&gt; &lt;HI&gt; &lt;HI&gt; वाले &lt;HI&gt; पर &lt;HI&gt;">emergency contact: &lt;W:Xxxxx&gt; ji ne call kiya, bola naya number &lt;PHONE_1 UNKNOWN shape=NN NNN NN NNN&gt; pe WhatsApp karo. Emergency ke liye pati ka number &lt;PHONE_2 UNKNOWN…</span></td>
+    </tr>
+    
+    <tr>
+      <td><span class="tag">AADHAAR</span> <span class="mono small muted">#249e41ad</span></td>
+      <td class="small">F017 · content</td>
+      <td class="small">llm</td>
+      <td><span class="pill ok">subject</span></td>
+      <td class="small muted"><span title="unknown: &lt;W:Xxxxxxx&gt;: &lt;AADHAAR_1 UNKNOWN shape=NNNN NNNN NNNN&gt; suggests that this AADHAAR number is unknown and not marked as KNOWN_SUBJECT. The context does not provide enough information to determine if it belongs to the subject or a third party, so we classify it as unclear.">unknown: &lt;W:Xxxxxxx&gt;: &lt;AADHAAR_1 UNKNOWN shape=NNNN NNNN NNNN&gt; suggests that this AADHAAR number is unknown and not marked as KNOWN_SUBJECT. The context does not…</span></td>
+    </tr>
+    
+  </table></div>
+  
+
+  <h3>Records</h3>
+  <div class="tablewrap"><table>
+    <tr><th>#</th><th>System</th><th>Where</th><th>Linked by</th><th>Personal fields</th></tr>
+    
+    <tr>
+      <td class="mono small muted">F001</td><td><span class="sysname"><span class="sys sys-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>postgres</span></td>
+      <td class="small">users</td>
+      <td class="small">direct · EMAIL, PHONE</td>
+      <td><span class="tag">full_name: PERSON</span><span class="tag">email: EMAIL</span><span class="tag">phone: PHONE</span></td>
+    </tr>
+    
+    <tr>
+      <td class="mono small muted">F002</td><td><span class="sysname"><span class="sys sys-mongo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 4 5 7.5 5 11a5 5 0 0 1-10 0c0-3.5 2-7 5-11z"/><path d="M12 9v13"/></svg></span>mongo</span></td>
+      <td class="small">chats</td>
+      <td class="small">id_link · PHONE, USER_ID</td>
+      <td><span class="tag">user_id: USER_ID</span><span class="tag">transcript.0.text: PHONE/UPI</span><span class="tag">transcript.1.text: PHONE/UPI</span><span class="tag">transcript.2.text: PHONE/UPI</span></td>
+    </tr>
+    
+    <tr>
+      <td class="mono small muted">F003</td><td><span class="sysname"><span class="sys sys-mongo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 4 5 7.5 5 11a5 5 0 0 1-10 0c0-3.5 2-7 5-11z"/><path d="M12 9v13"/></svg></span>mongo</span></td>
+      <td class="small">tickets</td>
+      <td class="small">direct · EMAIL, PHONE</td>
+      <td><span class="tag">customer_email: EMAIL</span><span class="tag">messages.0.body: PHONE</span><span class="tag">messages.1.body: PHONE</span></td>
+    </tr>
+    
+    <tr>
+      <td class="mono small muted">F004</td><td><span class="sysname"><span class="sys sys-s3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l2 14h14l2-14"/><ellipse cx="12" cy="6" rx="9" ry="3"/></svg></span>s3</span></td>
+      <td class="small">analytics/exports/newsletter_2026.csv</td>
+      <td class="small">direct · EMAIL</td>
+      <td><span class="tag">email: EMAIL</span><span class="tag">first_name: PERSON</span></td>
+    </tr>
+    
+    <tr>
+      <td class="mono small muted">F005</td><td><span class="sysname"><span class="sys sys-s3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l2 14h14l2-14"/><ellipse cx="12" cy="6" rx="9" ry="3"/></svg></span>s3</span></td>
+      <td class="small">analytics/exports/orders_2026-10.csv</td>
+      <td class="small">direct · EMAIL, PHONE</td>
+      <td><span class="tag">email: EMAIL</span><span class="tag">phone: PHONE</span><span class="tag">pincode: PINCODE</span></td>
+    </tr>
+    
+    <tr>
+      <td class="mono small muted">F006</td><td><span class="sysname"><span class="sys sys-logs" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>logs</span></td>
+      <td class="small">app-2025-06-14.log <span class="muted">(2025-06-14)</span></td>
+      <td class="small">direct · EMAIL, PHONE</td>
+      <td><span class="tag">line: EMAIL/PHONE</span></td>
+    </tr>
+    
+    <tr>
+      <td class="mono small muted">F007</td><td><span class="sysname"><span class="sys sys-logs" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>logs</span></td>
+      <td class="small">app-2025-09-02.log <span class="muted">(2025-09-02)</span></td>
+      <td class="small">direct · EMAIL</td>
+      <td><span class="tag">line: EMAIL/PHONE</span></td>
+    </tr>
+    
+    <tr>
+      <td class="mono small muted">F008</td><td><span class="sysname"><span class="sys sys-logs" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>logs</span></td>
+      <td class="small">app-2026-10-30.log <span class="muted">(2026-10-30)</span></td>
+      <td class="small">direct · EMAIL</td>
+      <td><span class="tag">line: EMAIL/PHONE</span></td>
+    </tr>
+    
+    <tr>
+      <td class="mono small muted">F009</td><td><span class="sysname"><span class="sys sys-crm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 12 0v1"/><path d="M16 4a4 4 0 0 1 0 8M22 21v-1a6 6 0 0 0-4-5.6"/></svg></span>crm</span></td>
+      <td class="small">contacts</td>
+      <td class="small">direct · EMAIL, PHONE</td>
+      <td><span class="tag">name: PERSON</span><span class="tag">email: EMAIL</span><span class="tag">phone: PHONE</span></td>
+    </tr>
+    
+    <tr>
+      <td class="mono small muted">F010</td><td><span class="sysname"><span class="sys sys-backup" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></svg></span>backup</span></td>
+      <td class="small">chaicart-backup-2026-11-20.sql</td>
+      <td class="small">direct · EMAIL, GSTIN, PAN, PHONE, UPI</td>
+      <td><span class="tag">line: EMAIL/PHONE</span></td>
+    </tr>
+    
+    <tr>
+      <td class="mono small muted">F011</td><td><span class="sysname"><span class="sys sys-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>postgres</span></td>
+      <td class="small">addresses</td>
+      <td class="small">fk · FK:users, PHONE</td>
+      <td><span class="tag">user_id: USER_ID</span><span class="tag">line1: ADDRESS</span><span class="tag">line2: ADDRESS</span><span class="tag">state: ADDRESS</span><span class="tag">pincode: PINCODE</span><span class="tag">phone: PHONE</span></td>
+    </tr>
+    
+    <tr>
+      <td class="mono small muted">F012</td><td><span class="sysname"><span class="sys sys-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>postgres</span></td>
+      <td class="small">orders</td>
+      <td class="small">fk · FK:users, UPI</td>
+      <td><span class="tag">user_id: USER_ID</span><span class="tag">upi_id: UPI</span><span class="tag">awb_no: AADHAAR</span></td>
+    </tr>
+    
+    <tr>
+      <td class="mono small muted">F013</td><td><span class="sysname"><span class="sys sys-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>postgres</span></td>
+      <td class="small">orders</td>
+      <td class="small">fk · FK:users, UPI</td>
+      <td><span class="tag">user_id: USER_ID</span><span class="tag">upi_id: UPI</span><span class="tag">awb_no: AADHAAR</span></td>
+    </tr>
+    
+    <tr>
+      <td class="mono small muted">F014</td><td><span class="sysname"><span class="sys sys-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>postgres</span></td>
+      <td class="small">invoices</td>
+      <td class="small">fk · FK:orders, GSTIN</td>
+      <td><span class="tag">billing_name: PERSON</span><span class="tag">billing_address: ADDRESS/PERSON/PINCODE</span><span class="tag">gstin: GSTIN</span></td>
+    </tr>
+    
+    <tr>
+      <td class="mono small muted">F015</td><td><span class="sysname"><span class="sys sys-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>postgres</span></td>
+      <td class="small">invoices</td>
+      <td class="small">fk · FK:orders, GSTIN</td>
+      <td><span class="tag">billing_name: PERSON</span><span class="tag">billing_address: ADDRESS/PERSON/PINCODE</span><span class="tag">gstin: GSTIN</span></td>
+    </tr>
+    
+    <tr>
+      <td class="mono small muted">F016</td><td><span class="sysname"><span class="sys sys-postgres" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>postgres</span></td>
+      <td class="small">legacy_customers</td>
+      <td class="small">direct · PAN, PHONE, UPI</td>
+      <td><span class="tag">ref_no: PAN</span><span class="tag">cust_name: PERSON</span><span class="tag">contact: EMAIL/PHONE</span><span class="tag">meta.c2: UPI</span><span class="tag">notes: PERSON/PHONE/PINCODE</span></td>
+    </tr>
+    
+    <tr>
+      <td class="mono small muted">F017</td><td><span class="sysname"><span class="sys sys-s3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l2 14h14l2-14"/><ellipse cx="12" cy="6" rx="9" ry="3"/></svg></span>s3</span></td>
+      <td class="small">kyc/u0003/aadhaar_3.pdf</td>
+      <td class="small">direct · AADHAAR, PHONE</td>
+      <td><span class="tag">content: AADHAAR/ADDRESS/PERSON/PHONE/PINCODE</span></td>
+    </tr>
+    
+    <tr>
+      <td class="mono small muted">F018</td><td><span class="sysname"><span class="sys sys-logs" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg></span>logs</span></td>
+      <td class="small">app-2026-11-18.log <span class="muted">(2026-11-18)</span></td>
+      <td class="small">direct · PHONE</td>
+      <td><span class="tag">line: EMAIL/PHONE</span></td>
+    </tr>
+    
+    <tr>
+      <td class="mono small muted">F019</td><td><span class="sysname"><span class="sys sys-s3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l2 14h14l2-14"/><ellipse cx="12" cy="6" rx="9" ry="3"/></svg></span>s3</span></td>
+      <td class="small">kyc/u0003/pan_3.txt</td>
+      <td class="small">direct · PAN</td>
+      <td><span class="tag">content: ADDRESS/PAN/PERSON</span></td>
+    </tr>
+    
+    <tr>
+      <td class="mono small muted">F020</td><td><span class="sysname"><span class="sys sys-helpdesk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="14" width="5" height="7" rx="2"/><rect x="17" y="14" width="5" height="7" rx="2"/></svg></span>helpdesk</span></td>
+      <td class="small">tickets</td>
+      <td class="small">llm_expansion · PHONE</td>
+      <td><span class="tag">requester_name: PERSON</span><span class="tag">requester_phone: PHONE</span></td>
+    </tr>
+    
+  </table></div>
+</div>
+
+
+
+
+
+
+
+<div class="card">
+  <h2>Activity (tamper-evident audit log)</h2>
+  <div class="log">
+    
+    <div class="">
+      14:49:49  #1  request_received
+      <span style="color:#6f7d93">  d478834bb2e5</span>
+    </div>
+    
+    <div class="">
+      14:49:49  #2  identity_otp_sent
+      <span style="color:#6f7d93">  9f991be67644</span>
+    </div>
+    
+    <div class="">
+      14:49:54  #3  identity_verified
+      <span style="color:#6f7d93">  9818b7dea1e1</span>
+    </div>
+    
+    <div class="">
+      14:53:05  #4  discovery_complete  20 records in 7 systems
+      <span style="color:#6f7d93">  80669b3cfe7f</span>
+    </div>
+    
+    <div class="">
+      14:53:05  #5  plan_drafted
+      <span style="color:#6f7d93">  837f151a2457</span>
+    </div>
+    
+  </div>
+</div>
+
+</div>
+
+<footer>Veridel · DPDP Act 2023 erasure with proof · not legal advice · synthetic demo data</footer>
+</main>
+<script src="static/app.js"></script>
+</body>
+</html>

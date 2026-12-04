@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retention · Veridel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.5l11 4.2v8.6c0 7-4.8 11.6-11 13.7C9.8 26.9 5 22.3 5 15.3V6.7z' fill='%233d5afe'/%3E%3Cpath d='M10.5 16.2l3.8 3.8 7.4-7.6' fill='none' stroke='white' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="static/app.css">
+</head>
+<body>
+<div style="background:#111827;color:#e5e7eb;font:14px/1.5 system-ui,sans-serif;padding:10px 18px"><b style="color:#fbbf24">Static snapshot of a real run</b> (4 Dec 2026, local Qwen 2.5 3B, synthetic data). Buttons step through the captured pages; nothing runs here. Run it live: <code>docker compose up</code> (<a href="https://github.com/2ViShAlv1/veridel" style="color:#93c5fd">GitHub</a>) · <a href="https://drive.google.com/file/d/1uD5fjFLCam3HA2pVP6Zbeeiptni9B4Dg/view" style="color:#93c5fd">demo video</a><div style="margin-top:6px;display:flex;gap:16px;flex-wrap:wrap">Tour: <a href="index.html" style="color:#fff;opacity:.85">Start</a> <a href="step-1-identity.html" style="color:#fff;opacity:.85">1 · Identity check</a> <a href="step-2-plan.html" style="color:#fff;opacity:.85">2 · Discovery + plan</a> <a href="step-3-complete.html" style="color:#fff;opacity:.85">3 · Erased + verified</a> <a href="audit.html" style="color:#fff;opacity:.85">Audit log</a> <a href="retention.html" style="color:#fff;font-weight:700;text-decoration:underline">Retention (trigger B)</a> <a href="mailbox.html" style="color:#fff;opacity:.85">Mailbox</a> <a href="evidence.pdf" style="color:#fff;opacity:.85">Evidence PDF</a></div></div>
+
+<div class="demo"><b>DEMO</b> ChaiCart is fictional · all data is synthetic · vendors are mocks · identity check and emails are simulated (Mailpit) · timers in trigger B are accelerated</div>
+<header>
+  <a class="logo" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d8cff"/><stop offset="1" stop-color="#22c39a"/></linearGradient></defs>
+<path d="M16 2.5l11 4.2v8.6c0 7-4.8 11.6-11 13.7C9.8 26.9 5 22.3 5 15.3V6.7z" fill="url(#vg)"/>
+<path d="M10.5 16.2l3.8 3.8 7.4-7.6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="wm">Veri<span>del</span></span><small>verified erasure</small></a>
+  <nav>
+    <a href="index.html" class="">Erasure requests</a>
+    <a href="retention.html" class="on">Retention (trigger B)</a>
+    <a href="audit.html" class="">Audit log</a>
+    <a href="mailbox.html" target="_blank" rel="noopener">Mailbox (Mailpit) ↗</a>
+  </nav>
+  <div class="ws"><span class="dot"></span>Workspace: <b>ChaiCart</b> · self-hosted</div>
+</header>
+<main>
+
+<div class="grid">
+  <div>
+    <div class="card">
+      <h2>Retention check</h2>
+      <p class="small">Accounts with <b>no login for 3 years</b> are treated as "purpose no longer served" (DPDP Act s.8(7)(a), s.8(8)).
+        Each gets a <b>48-hour notice</b> first. If they log in, erasure is cancelled.</p>
+      <div class="callout info small">The r.8(2) 48-hour notice is <b>mandatory</b> only for Third Schedule platforms (e-commerce ≥ 2 crore users, gaming ≥ 50 lakh, social media ≥ 2 crore).
+        ChaiCart is far smaller, so here it runs as <b>best practice</b>.</div>
+      <form method="get" action="retention.html">
+        <label for="acc">Notice window</label>
+        <select id="acc" name="accelerate">
+          <option value="60" selected>ACCELERATED: 60 seconds (demo)</option>
+          <option value="">Real: 48 hours</option>
+        </select>
+        <div style="margin-top:12px"><button class="btn">Run retention check</button></div>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Simulate a login</h2>
+      <p class="small muted">In production the app calls <span class="mono">POST /api/hooks/login</span> when a user signs in.</p>
+      <form method="get" action="retention.html" class="row">
+        <input name="email" placeholder="meera.joshi@example.in">
+        <button class="btn secondary">User logs in</button>
+      </form>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Notices</h2>
+    
+    <table>
+      <tr><th>Subject</th><th>Sent</th><th>Window</th><th>Status</th><th>Request</th></tr>
+      
+      <tr>
+        <td class="mono small">092b37ee8da6cdfe<div class="muted">user #7 · best practice</div></td>
+        <td class="small">20:28:24 IST</td>
+        <td class="small"><span class="pill warn">ACCELERATED</span>
+          <div>59s left</div></td>
+        <td><span class="pill warn">open</span>
+          </td>
+        <td>—</td>
+      </tr>
+      
+      <tr>
+        <td class="mono small">898d48c54cdfd46f<div class="muted">user #6 · best practice</div></td>
+        <td class="small">20:28:24 IST</td>
+        <td class="small"><span class="pill warn">ACCELERATED</span>
+          <div>59s left</div></td>
+        <td><span class="pill warn">open</span>
+          </td>
+        <td>—</td>
+      </tr>
+      
+    </table>
+  </div>
+</div>
+
+<footer>Veridel · DPDP Act 2023 erasure with proof · not legal advice · synthetic demo data</footer>
+</main>
+<script src="static/app.js"></script>
+</body>
+</html>

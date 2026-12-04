@@ -7,7 +7,7 @@ Form: https://unstop.com/hackathons/innovate-hackathon-2026-devharbour-1792025 �
 | Full Name * | *(your name)* |
 | Project Name/Website Name * | Veridel: verified data erasure for Indian startups |
 | GitHub Repository Link * | https://github.com/2ViShAlv1/veridel |
-| Live Project / Deployed Website Link * | {LIVE_URL} *(the Hugging Face Space app link, e.g. https://USERNAME-veridel.hf.space)* |
+| Live Project / Deployed Website Link * | https://huggingface.co/spaces/Vishal-2109/veridel |
 | Project Demo Video Link * | https://drive.google.com/file/d/1uD5fjFLCam3HA2pVP6Zbeeiptni9B4Dg/view |
 | Project Category / Domain * | Cybersecurity & Digital Safety (Data Privacy) · AI & Emerging Technologies |
 
@@ -28,8 +28,8 @@ relative's number to the customer. On synthetic ground truth: a typical manual s
 customers; Veridel leaves 0 (independent checker). 43 automated tests cover every failure case (vendor down, DB down, wrong-person
 plan, tampered log).
 
-Honest limits: all data is synthetic, the CRM and helpdesk are mocks, emails are simulated, and the public demo runs in rules-only mode
-(the local-LLM run is in the video). Self-hosted with one command: `docker compose up`.
+Honest limits: all data is synthetic, the CRM and helpdesk are mocks, emails are simulated, and the public link is a clickable static
+snapshot of a real local-LLM run (free hosts can't run the 7 backing systems; the live run is in the video). Self-hosted with one command: `docker compose up`.
 
 ## Technology Stack Used *
 
@@ -37,4 +37,4 @@ Python 3.12 · FastAPI + Jinja (server-rendered dashboard) · PostgreSQL · Mong
 custom Indian recognisers (Aadhaar with Verhoeff checksum, PAN, GSTIN with checksum, +91 mobile in 8 formats, UPI, IFSC, PIN) ·
 Ollama running Qwen 2.5 3B locally (optional Claude API on masked metadata) · JSON-schema-validated LLM output · SQLAlchemy ·
 WeasyPrint (evidence PDF) · SHA-256 hash-chained audit log · Mailpit (simulated email) · Docker Compose · pytest (43 tests) ·
-Hugging Face Spaces (live demo)
+Hugging Face Spaces (static snapshot demo)
